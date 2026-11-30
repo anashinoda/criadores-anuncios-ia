@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+saida/
+projetos/*/temp/
+projetos/*/*.mp4
+projetos/*/*.wav
+projetos/*/*.mp3
+node_modules/

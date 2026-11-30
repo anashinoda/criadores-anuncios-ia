@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criadores Studio — Anúncios que Vendem com IA</title>
+  <meta name="description" content="Aprenda os 8 formatos de anúncios com IA (UGC realista, clone, podcast, DualCast, animados e estáticos) e conecte 3 sistemas diretamente à sua IA. Pagamento único e acesso vitalício." />
+  <meta name="theme-color" content="#080B14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080B14;
+      --surface: #0F1525;
+      --surface-2: #151E34;
+      --border: rgba(255, 255, 255, 0.09);
+      --primary: #6C5CE7;
+      --primary-glow: rgba(108, 92, 231, 0.35);
+      --accent: #00F5D4;
+      --accent-glow: rgba(0, 245, 212, 0.25);
+      --alert: #FF4D6D;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --radius: 18px;
+      --max: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    /* Topbar */
+    .topbar {
+      background: linear-gradient(90deg, rgba(108,92,231,.22), rgba(0,245,212,.14));
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #E2E8F0;
+    }
+    .topbar strong { color: var(--accent); }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: -0.02em;
+    }
+    .logo-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #061019; display: grid; place-items: center; font-weight: 900; font-size: 14px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      border: 1px solid transparent; cursor: pointer; transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #00D2B4);
+      color: #041219;
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(0,245,212,.38); }
+    .btn-outline {
+      background: rgba(255,255,255,.04);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.09); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; border-radius: 10px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 74px 0 56px;
+      background:
+        radial-gradient(800px 420px at 50% -10%, rgba(108,92,231,.28), transparent 70%),
+        radial-gradient(600px 340px at 85% 20%, rgba(0,245,212,.12), transparent 65%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 42px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 99px;
+      background: rgba(108,92,231,.15); border: 1px solid rgba(108,92,231,.35);
+      color: #C7D2FE; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 18px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), #A78BFA);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { font-size: 18px; color: var(--muted); max-width: 580px; margin-bottom: 24px; }
+    .hero-bullets { list-style: none; display: grid; gap: 10px; margin-bottom: 28px; }
+    .hero-bullets li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #E2E8F0; }
+    .hero-bullets li::before {
+      content: "✓"; color: var(--accent); font-weight: 900; flex-shrink: 0;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .microcopy { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+    /* Hero Mockup Showcase */
+    .hero-card {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px;
+      box-shadow: 0 30px 70px rgba(0,0,0,.55);
+    }
+    .mock-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; font-size: 12px; color: var(--muted);
+    }
+    .pill-live {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 99px; background: rgba(0,245,212,.12); color: var(--accent); font-weight: 700;
+    }
+    .mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini-ad {
+      background: rgba(8,11,20,.85); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 152px; position: relative; overflow: hidden;
+    }
+    .mini-ad .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px;
+      border-radius: 6px; background: rgba(108,92,231,.25); color: #DDD6FE; width: fit-content;
+    }
+    .mini-ad h4 { font-size: 14px; line-height: 1.3; margin: 10px 0 4px; }
+    .mini-ad p { font-size: 12px; color: var(--muted); }
+
+    /* Marquee */
+    .marquee {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 14px 0; overflow: hidden; background: rgba(255,255,255,.015);
+    }
+    .marquee-track {
+      display: flex; gap: 36px; white-space: nowrap;
+      animation: scroll 26s linear infinite;
+      font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+    }
+    .marquee-track span { color: var(--accent); }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Sections */
+    section { padding: 78px 0; }
+    .sec-head { max-width: 720px; margin-bottom: 42px; }
+    .sec-head.center { text-align: center; margin-inline: auto; }
+    .sec-label {
+      font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 14px;
+    }
+    .sec-desc { color: var(--muted); font-size: 16px; }
+
+    /* Cards Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .card:hover { border-color: rgba(108,92,231,.45); transform: translateY(-2px); }
+    .card.danger { border-color: rgba(255,77,109,.25); background: linear-gradient(180deg, rgba(255,77,109,.06), var(--surface)); }
+    .card.highlight { border-color: rgba(0,245,212,.4); background: linear-gradient(180deg, rgba(0,245,212,.06), var(--surface)); }
+    .card-num {
+      font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 800;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 10px; line-height: 1.25; }
+    .card p { font-size: 14.5px; color: var(--muted); }
+    .x-mark {
+      display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px;
+      background: rgba(255,77,109,.15); color: var(--alert); font-weight: 900; margin-bottom: 12px;
+    }
+    .callout-exit {
+      margin-top: 26px; padding: 28px; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(108,92,231,.18), rgba(0,245,212,.08));
+      border: 1px solid rgba(0,245,212,.3);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .callout-exit p { max-width: 720px; font-size: 16px; color: #E2E8F0; }
+    .callout-exit strong { color: var(--accent); }
+
+    /* Counter-positioning comparison pills */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border); color: #CBD5E1;
+    }
+    .pill.good { background: rgba(0,245,212,.1); border-color: rgba(0,245,212,.3); color: var(--accent); }
+
+    /* 3 Systems Showcase */
+    .sys-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .sys-badge {
+      display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+      padding: 4px 10px; border-radius: 99px; background: rgba(0,245,212,.14); color: var(--accent); width: fit-content;
+    }
+    .sys-flow {
+      background: #070A12; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; color: #CBD5E1; font-family: monospace;
+    }
+    .sys-flow span { color: var(--accent); }
+
+    /* Interactive Pricing Box */
+    .pricing-wrap {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: start;
+    }
+    .step-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 26px; margin-bottom: 18px;
+    }
+    .step-title {
+      display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; margin-bottom: 16px;
+    }
+    .step-title span {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--primary);
+      display: grid; place-items: center; font-size: 13px;
+    }
+    .option-item {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      padding: 16px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(255,255,255,.02); cursor: pointer; margin-bottom: 10px; transition: all .15s ease;
+    }
+    .option-item:last-child { margin-bottom: 0; }
+    .option-item.selected {
+      border-color: var(--accent);
+      background: rgba(0,245,212,.06);
+      box-shadow: 0 0 0 1px rgba(0,245,212,.3);
+    }
+    .option-item input { margin-top: 4px; accent-color: var(--accent); width: 18px; height: 18px; }
+    .opt-info { flex: 1; }
+    .opt-info strong { display: block; font-size: 15.5px; margin-bottom: 3px; }
+    .opt-info small { color: var(--muted); font-size: 13px; display: block; }
+    .opt-price { text-align: right; white-space: nowrap; }
+    .opt-price .now { font-size: 20px; font-weight: 800; color: var(--text); }
+    .opt-price .old { font-size: 12px; color: var(--muted); text-decoration: line-through; display: block; }
+
+    .summary-card {
+      position: sticky; top: 88px;
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid rgba(0,245,212,.35); border-radius: 20px; padding: 26px;
+    }
+    .summary-lines { list-style: none; display: grid; gap: 10px; margin: 16px 0; font-size: 14px; }
+    .summary-lines li { display: flex; justify-content: space-between; color: #CBD5E1; }
+    .summary-total {
+      border-top: 1px solid var(--border); padding-top: 16px; margin-top: 12px;
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .summary-total .val { font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 900; color: var(--accent); }
+    .transparency-box {
+      margin-top: 20px; padding: 16px; border-radius: 14px;
+      background: rgba(255,255,255,.03); border: 1px solid var(--border); font-size: 13px; color: var(--muted);
+    }
+    .transparency-box strong { color: var(--text); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 820px; margin: 0 auto; }
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px;
+    }
+    summary {
+      font-weight: 700; font-size: 16px; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    summary::after { content: "+"; color: var(--accent); font-size: 20px; font-weight: 800; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 12px; font-size: 14.5px; color: var(--muted); }
+
+    /* Guarantee & Footer */
+    .guarantee {
+      background: linear-gradient(135deg, rgba(108,92,231,.14), rgba(0,245,212,.08));
+      border: 1px solid rgba(255,255,255,.12); border-radius: 22px;
+      padding: 36px; text-align: center; max-width: 820px; margin: 0 auto;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0;
+      font-size: 13px; color: var(--muted);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .pricing-wrap, .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .summary-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <strong>Criadores Studio · Anúncios com IA</strong> — Pagamento único, acesso vitalício e 3 sistemas para conectar à sua IA (Claude, ChatGPT ou Cursor) →
+</div>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-badge">CS</span>
+      <span>Criadores Studio</span>
+    </a>
+    <div class="nav-links">
+      <a href="#formatos">8 Formatos</a>
+      <a href="#metodo">Método 3 Passos</a>
+      <a href="#sistemas">3 Sistemas IA</a>
+      <a href="#oferta">Preços</a>
+      <a href="#faq">Dúvidas</a>
+    </div>
+    <a href="#oferta" class="btn btn-primary btn-sm">Quero começar →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Para negócios, criadores e freelancers</div>
+      <h1>Anúncios que vendem.<br /><span>Sem precisar filmar.</span></h1>
+      <p class="hero-sub">
+        Aprenda o método completo para criar anúncios com avatares realistas, seu próprio clone ou animações — e conecte <strong>3 sistemas</strong> diretamente à sua IA para produzir em minutos.
+      </p>
+      <ul class="hero-bullets">
+        <li><strong>Avatares realistas ou seu próprio clone</strong> falando para a câmera com microgestos naturais.</li>
+        <li><strong>Sem assinaturas de plataformas caras:</strong> vá direto à fonte e pague só pelos clipes que gerar.</li>
+        <li><strong>Do zero absoluto ao anúncio montado:</strong> mesmo que você nunca tenha editado um vídeo.</li>
+      </ul>
+      <div class="hero-cta-row">
+        <a href="#oferta" class="btn btn-primary">Quero criar anúncios com IA →</a>
+        <a href="#sistemas" class="btn btn-outline">Ver os 3 Sistemas IA</a>
+      </div>
+      <p class="microcopy">Pagamento único · Acesso imediato · Garantia incondicional de 7 dias (CDC)</p>
+    </div>
+
+    <div class="hero-card">
+      <div class="mock-head">
+        <span>CRIADORES STUDIO · PRODUÇÃO EM ESCALA</span>
+        <span class="pill-live">● 8 Formatos + 3 Sistemas</span>
+      </div>
+      <div class="mock-grid">
+        <div class="mini-ad">
+          <span class="tag">UGC Realista</span>
+          <div>
+            <h4>"Quanto você já queimou em assinatura de IA?"</h4>
+            <p>Microgestos 6C · 28s · 9:16</p>
+          </div>
+        </div>
+        <div class="mini-ad">
+          <span class="tag">Seu Clone</span>
+          <div>
+            <h4>"Não gravei nenhuma dessas 3 cenas."</h4>
+            <p>Das suas fotos a qualquer cenário · 31s</p>
+          </div>
+        </div>
+        <div class="mini-ad">
+          <span class="tag">Montagem IA</span>
+          <div>
+            <h4>Vídeo bruto → Anúncio com legendas</h4>
+            <p>Cortes, zoom e -14 LUFS automáticos</p>
+          </div>
+        </div>
+        <div class="mini-ad">
+          <span class="tag">Site → Vídeo</span>
+          <div>
+            <h4>URL → Explicativo 16:9 + 9:16</h4>
+            <p>Roteiro + voz + animação em minutos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    Gerado com IA <span>✦</span> Montado com IA <span>✦</span> Sem câmera <span>✦</span> Sem mensalidade de intermediário <span>✦</span> 8 Formatos <span>✦</span> 60+ Microgestos <span>✦</span> 3 Sistemas para Claude, ChatGPT e Cursor <span>✦</span>
+    Gerado com IA <span>✦</span> Montado com IA <span>✦</span> Sem câmera <span>✦</span> Sem mensalidade de intermediário <span>✦</span> 8 Formatos <span>✦</span> 60+ Microgestos <span>✦</span> 3 Sistemas para Claude, ChatGPT e Cursor <span>✦</span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section>
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-label">O Problema Real</div>
+      <h2>Seus anúncios param de vender. Toda semana.</h2>
+      <p class="sec-desc">Até o seu melhor criativo satura rápido no leilão da Meta. Quando o custo por venda sobe, você fica preso em três saídas ruins:</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card danger">
+        <div class="x-mark">✕</div>
+        <h3>Se gravar tudo de novo</h3>
+        <p>Montar luz, repetir tomadas, brigar com a vergonha… e quando finalmente fica pronto, já precisa gravar o próximo.</p>
+      </div>
+      <div class="card danger">
+        <div class="x-mark">✕</div>
+        <h3>Contratar criadores toda vez</h3>
+        <p>Caro, demorado e você recebe um único ângulo por vídeo. Assim fica impossível testar volume criativo.</p>
+      </div>
+      <div class="card danger">
+        <div class="x-mark">✕</div>
+        <h3>Insistir no anúncio saturado</h3>
+        <p>O público vê o mesmo vídeo repetidas vezes, perde o interesse e o custo por venda dispara até travar a campanha.</p>
+      </div>
+    </div>
+
+    <div class="callout-exit">
+      <p><strong>A saída: na Meta, ganha quem testa mais ângulos diferentes toda semana.</strong> Gravando tudo na mão, você não acompanha. Com o Criadores Studio, você lança variações novas sem câmera e sem depender da agenda de terceiros.</p>
+      <a href="#oferta" class="btn btn-primary btn-sm">Ver como funciona →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRA-POSICIONAMENTO -->
+<section style="background: rgba(255,255,255,.015); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-label">Por que Criadores Studio</div>
+      <h2>Mais anúncios. Mais controle. Sem mensalidades presas.</h2>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num">01 · SEM INTERMEDIÁRIOS</div>
+        <h3>Você paga só pelo que gera, como gasolina no carro</h3>
+        <p>Plataformas famosas de avatar pegam os modelos base na fonte, colocam uma vitrine bonita e revendem mais caro com mensalidade fixa. Aqui você opera direto por saldo: passou um mês sem gerar vídeo? Paga R$ 0.</p>
+        <div class="pills">
+          <span class="pill good">Mensalidade: R$ 0</span>
+          <span class="pill">Direto na fonte</span>
+          <span class="pill">Saldo pré-pago</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">02 · MENOR CUSTO REAL</div>
+        <h3>Valide antes de gastar em geração de vídeo</h3>
+        <p>Você não precisa queimar créditos no modelo mais caro do mercado em toda cena. Ensinamos a aprovar primeiro a imagem-base (keyframe) por frações de centavo e só animar o que já está validado.</p>
+        <div class="pills">
+          <span class="pill good">Keyframe primeiro</span>
+          <span class="pill">~US$ 0,15–0,45 / clipe</span>
+          <span class="pill">Zero desperdício</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">03 · MÉTODO 6C + MICROGESTOS</div>
+        <h3>Zero "rosto de plástico" parado na câmera</h3>
+        <p>Nossa biblioteca de 60+ microgestos dirige cada detalhe: segurar um café, piscar natural, ajeitar os óculos, luz lateral de janela e leve tremor de celular. Parece gravado à mão, não gerado em estúdio sintético.</p>
+        <div class="pills">
+          <span class="pill good">60+ Microgestos</span>
+          <span class="pill">Estética de celular</span>
+          <span class="pill">Textura natural</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-num">04 · SEU CLONE LIVRE</div>
+        <h3>Seu clone em movimento, em qualquer cenário</h3>
+        <p>Em vez de ficar engessado sempre no mesmo fundo em plataformas caras, você cria seu clone a partir das suas próprias fotos para circular por ambientes reais, gesticular e falar até em outros idiomas.</p>
+        <div class="pills">
+          <span class="pill good">Movimento natural</span>
+          <span class="pill">Qualquer cenário</span>
+          <span class="pill">Voz opcional</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 FORMATOS -->
+<section id="formatos">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-label">O que você vai criar</div>
+      <h2>8 formatos validados para nunca faltar variedade criativa.</h2>
+      <p class="sec-desc">Combine formatos realistas, animados e estáticos para atacar o leilão por ângulos totalmente diferentes.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card"><div class="card-num">01</div><h3>UGC Realista</h3><p>Personagens cotidianos com IA testando perfis, dores e cenários sem contratar gravação.</p></div>
+      <div class="card"><div class="card-num">02</div><h3>Seu Clone Digital</h3><p>Sua imagem (e opcionalmente sua voz) apresentando sua oferta sem precisar filmar toda vez.</p></div>
+      <div class="card"><div class="card-num">03</div><h3>Voz em Off + Cenas</h3><p>Narração persuasiva guiando demonstrações reais do seu produto, loja ou aplicativo.</p></div>
+      <div class="card"><div class="card-num">04</div><h3>Anúncios Animados</h3><p>Metáforas e explicativos em movimento para quebrar a cegueira de feed com alta retenção.</p></div>
+      <div class="card"><div class="card-num">05</div><h3>Formato Podcast</h3><p>Enquadramento de entrevista real com microfone e clima de conversa que gera autoridade.</p></div>
+      <div class="card"><div class="card-num">06</div><h3>DualCast (2 Pessoas)</h3><p>Diálogo dinâmico entre dois personagens quebrando objeções do público cético ao vivo.</p></div>
+      <div class="card"><div class="card-num">07</div><h3>Trends Adaptadas</h3><p>Extraia a mecânica de formatos nativos em alta e traduza 100% para o seu produto.</p></div>
+      <div class="card"><div class="card-num">08</div><h3>Estáticos & Carrosséis</h3><p>Peças de leitura em 1 segundo para testar promessas rápido e dominar o remarketing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉTODO 3 PASSOS -->
+<section id="metodo" style="background: rgba(255,255,255,.015); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head center">
+      <div class="sec-label">O Método Criadores Studio</div>
+      <h2>Do ângulo de venda ao anúncio finalizado em 3 passos.</h2>
+      <p class="sec-desc">Cada etapa vem com sua própria Skill/Agente de IA pronta para rodar no Claude, ChatGPT ou Cursor.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">PASSO 01 · /estrategista-anuncios</div>
+        <h3>Decida o que dizer</h3>
+        <p><strong>O Estrategista</strong> analisa seu comprador, mapeia dores e objeções e entrega 3–5 ângulos distintos, ganchos de 3 segundos e o roteiro cronometrado.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">PASSO 02 · /diretor-6c-microgestos</div>
+        <h3>Dirija e gere a cena</h3>
+        <p>O <strong>Diretor 6C</strong> transforma cada bloco do roteiro em keyframes consistentes e clipes com microgestos naturais — além do <strong>Arquiteto</strong> para estáticos.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">PASSO 03 · /sistema-montagem-ia</div>
+        <h3>Monte com padrão de marca</h3>
+        <p>Cortes de silêncio automáticos, ritmo de câmera, legendas na cor da sua marca e áudio nivelado em <code>-14 LUFS</code> prontos para subir na campanha.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 SISTEMAS PARA SUA IA -->
+<section id="sistemas">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-label">Novo · Opcional junto com seu pedido</div>
+      <h2>3 sistemas para conectar à sua IA e automatizar a produção.</h2>
+      <p class="sec-desc">Além de aprender o método, conecte nossas skills ao Claude Code, Codex/ChatGPT ou Cursor e deixe sua IA executar o trabalho pesado.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="sys-card">
+        <div>
+          <span class="sys-badge">Sistema 01 · Montagem</span>
+          <h3 style="margin: 14px 0 8px;">Montagem com IA</h3>
+          <p style="font-size: 14.5px; color: var(--muted);">Envie seu vídeo bruto (gravado ou avatar) e receba um anúncio montado com cortes de silêncio, zoom, legendas da marca e áudio -14 LUFS.</p>
+        </div>
+        <div class="sys-flow">video_bruto.mp4 <span>→</span> anuncio_pronto.mp4</div>
+        <a href="sistema-montagem.html" class="btn btn-outline btn-sm">Ver detalhes da Montagem →</a>
+      </div>
+
+      <div class="sys-card">
+        <div>
+          <span class="sys-badge">Sistema 02 · +20 Estilos</span>
+          <h3 style="margin: 14px 0 8px;">Reels Virais do Zero</h3>
+          <p style="font-size: 14.5px; color: var(--muted);">Mande uma ideia em 1 frase e sua IA cria o Reel animado completo: roteiro, voz neural PT-BR gratuita, animação em 20+ estilos e som.</p>
+        </div>
+        <div class="sys-flow">"1 frase de ideia" <span>→</span> reel_1080x1920.mp4</div>
+        <a href="sistema-reels.html" class="btn btn-outline btn-sm">Ver detalhes de Reels Virais →</a>
+      </div>
+
+      <div class="sys-card">
+        <div>
+          <span class="sys-badge">Sistema 03 · 16:9 + 9:16</span>
+          <h3 style="margin: 14px 0 8px;">Do seu Site ao Vídeo</h3>
+          <p style="font-size: 14.5px; color: var(--muted);">Passe a URL do seu site e sua IA analisa a página, escreve o roteiro de 30–40s e entrega um vídeo explicativo animado na horizontal e na vertical.</p>
+        </div>
+        <div class="sys-flow">https://seusite.com <span>→</span> 16:9 + 9:16</div>
+        <a href="sistema-site-video.html" class="btn btn-outline btn-sm">Ver detalhes do Explainer →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA INTERATIVA -->
+<section id="oferta" style="background: rgba(255,255,255,.015); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head center">
+      <div class="sec-label">Acesso Vitalício · Pagamento Único</div>
+      <h2>Monte seu acesso ao Criadores Studio.</h2>
+      <p class="sec-desc">Sem assinatura mensal. Tudo explicado de forma transparente antes do pagamento.</p>
+    </div>
+
+    <div class="pricing-wrap">
+      <div>
+        <div class="step-box">
+          <div class="step-title"><span>1</span> Escolha sua formação</div>
+
+          <label class="option-item selected" id="opt-pack">
+            <input type="radio" name="plan" value="pack" checked onchange="recalc()" />
+            <div class="opt-info">
+              <strong>★ Pacote Completo — Todos os 8 Formatos</strong>
+              <small>UGC Realista + Clone + Voz em Off + Animados + Podcast + DualCast + Trends + Estáticos + 3 Agentes + 60+ Microgestos + Guia Pay-as-you-go.</small>
+            </div>
+            <div class="opt-price">
+              <span class="now">R$ 497</span>
+            </div>
+          </label>
+
+          <label class="option-item" id="opt-ugc">
+            <input type="radio" name="plan" value="ugc" onchange="recalc()" />
+            <div class="opt-info">
+              <strong>Só UGC Realista & Clone</strong>
+              <small>Focado em apresentadores de IA, clonagem visual a partir das suas fotos e biblioteca de microgestos (sem Animados e DualCast).</small>
+            </div>
+            <div class="opt-price">
+              <span class="now">R$ 347</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="step-box">
+          <div class="step-title"><span>2</span> Adicione os Sistemas para sua IA (opcional)</div>
+
+          <label class="option-item selected" id="opt-sys3">
+            <input type="checkbox" id="chkCombo" checked onchange="toggleSystems('combo')" />
+            <div class="opt-info">
+              <strong>Combo Exclusivo: Os 3 Sistemas completos</strong>
+              <small>Montagem com IA + Reels Virais (+20 estilos) + Site → Vídeo Explicativo (16:9 e 9:16). Avulso: R$ 447.</small>
+            </div>
+            <div class="opt-price">
+              <span class="old">R$ 447</span>
+              <span class="now">+ R$ 197</span>
+            </div>
+          </label>
+
+          <label class="option-item" id="opt-s1">
+            <input type="checkbox" class="single-sys" value="Montagem com IA" data-price="149" onchange="toggleSystems('single')" />
+            <div class="opt-info">
+              <strong>Só Sistema 1 · Montagem com IA</strong>
+              <small>Cortes de silêncio, zoom, legendas da marca e -14 LUFS.</small>
+            </div>
+            <div class="opt-price"><span class="now">+ R$ 149</span></div>
+          </label>
+
+          <label class="option-item" id="opt-s2">
+            <input type="checkbox" class="single-sys" value="Reels Virais do Zero" data-price="149" onchange="toggleSystems('single')" />
+            <div class="opt-info">
+              <strong>Só Sistema 2 · Reels Virais do Zero</strong>
+              <small>De 1 frase a um Reel animado completo em 20+ estilos.</small>
+            </div>
+            <div class="opt-price"><span class="now">+ R$ 149</span></div>
+          </label>
+
+          <label class="option-item" id="opt-s3">
+            <input type="checkbox" class="single-sys" value="Site → Vídeo Explicativo" data-price="149" onchange="toggleSystems('single')" />
+            <div class="opt-info">
+              <strong>Só Sistema 3 · Do seu Site ao Vídeo Explicativo</strong>
+              <small>URL → roteiro + vídeo explicativo animado em 16:9 e 9:16.</small>
+            </div>
+            <div class="opt-price"><span class="now">+ R$ 149</span></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <h3>Resumo do seu pedido</h3>
+        <ul class="summary-lines" id="summaryLines"></ul>
+        <div class="summary-total">
+          <span>Total (pagamento único)</span>
+          <span class="val" id="totalVal">R$ 694</span>
+        </div>
+        <p style="font-size: 13px; color: var(--muted); margin: 6px 0 18px;">Acesso vitalício · Pix ou cartão em até 12x</p>
+        <a href="#checkout" id="checkoutBtn" class="btn btn-primary" style="width: 100%;" onclick="handleCheckout(event)">
+          Ir para o pagamento seguro →
+        </a>
+
+        <div class="transparency-box">
+          <strong>O que você precisa à parte (sem letras miúdas):</strong><br />
+          • <strong>Saldo para gerar clipes:</strong> ~US$ 0,15–0,45 por clipe de 5–10s direto nas plataformas pay-as-you-go (sem mensalidade).<br />
+          • <strong>Para os 3 Sistemas:</strong> computador + sua assinatura atual do Claude, ChatGPT ou Cursor.<br />
+          • <strong>Narração PT-BR:</strong> gratuita (<code>edge-tts</code>); clonagem de voz própria opcional (~US$ 5–11/mês).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section>
+  <div class="container">
+    <div class="guarantee">
+      <div class="sec-label">Garantia Real · Art. 49 do CDC</div>
+      <h2>7 dias de garantia incondicional.</h2>
+      <p class="sec-desc" style="margin: 0 auto;">
+        Entre, assista às aulas, teste os agentes e rode os sistemas no seu computador. Se achar que não é para você, devolvemos <strong>100% do seu pagamento</strong> em até 7 dias corridos — sem burocracia e sem pegadinha escondida nos termos.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top: 20px;">
+  <div class="container">
+    <div class="sec-head center">
+      <div class="sec-label">«Sim, mas…»</div>
+      <h2>Perguntas frequentes</h2>
+    </div>
+
+    <div class="faq-list">
+      <details open>
+        <summary>«Não sei nada de IA nem de programação.»</summary>
+        <p>Você não precisa programar nem digitar comandos complexos. Nos 3 sistemas, você conversa em português normal com o Claude, ChatGPT ou Cursor e a IA executa o passo a passo por você.</p>
+      </details>
+      <details>
+        <summary>«Quanto vou gastar à parte de verdade?»</summary>
+        <p>Apenas o saldo dos clipes que decidir gerar (~US$ 0,15 a US$ 0,45 por clipe de 5–10s, sem assinatura fixa). Para rodar os 3 sistemas, basta a assinatura que você já usa no Claude, ChatGPT ou Cursor. A narração neural PT-BR padrão é gratuita.</p>
+      </details>
+      <details>
+        <summary>«Isso é igual ao HeyGen ou Arcads?»</summary>
+        <p>Não. Plataformas por assinatura cobram mensalidade recorrente e limitam seu avatar a movimentos repetitivos. No Criadores Studio você domina o método completo (estratégia + direção 6C + montagem) usando modelos diretos sob demanda.</p>
+      </details>
+      <details>
+        <summary>«Posso criar anúncios e vídeos para clientes?»</summary>
+        <p>Sim! Você pode atender clientes de e-commerce, negócios locais, SaaS e infoprodutos criando anúncios UGC, Reels animados e vídeos explicativos de site sem limite de projetos.</p>
+      </details>
+      <details>
+        <summary>«E se as ferramentas de IA mudarem nos próximos meses?»</summary>
+        <p>A estrutura estratégica (ângulos, ganchos de 3s, Método 6C de direção e ritmo de montagem) permanece, e o catálogo de modelos pay-as-you-go + skills recebem atualizações inclusas no seu acesso vitalício.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>Criadores Studio</strong> · Anúncios com IA · Pagamento único e acesso vitalício</div>
+    <div>Substitua o link do botão pelo seu checkout (Hotmart, Kiwify, Stripe ou Whop)</div>
+  </div>
+</footer>
+
+<script>
+  const PLAN_DATA = {
+    pack: { name: "Pacote Completo (8 Formatos + 3 Agentes)", price: 497 },
+    ugc: { name: "Só UGC Realista & Clone", price: 347 }
+  };
+
+  function toggleSystems(source) {
+    const combo = document.getElementById("chkCombo");
+    const singles = document.querySelectorAll(".single-sys");
+    if (source === "combo" && combo.checked) {
+      singles.forEach(cb => cb.checked = false);
+    } else if (source === "single") {
+      const anySingle = Array.from(singles).some(cb => cb.checked);
+      if (anySingle) combo.checked = false;
+    }
+    recalc();
+  }
+
+  function recalc() {
+    const planKey = document.querySelector('input[name="plan"]:checked').value;
+    const plan = PLAN_DATA[planKey];
+    document.getElementById("opt-pack").classList.toggle("selected", planKey === "pack");
+    document.getElementById("opt-ugc").classList.toggle("selected", planKey === "ugc");
+
+    const lines = [{ label: plan.name, price: plan.price }];
+    let total = plan.price;
+
+    const combo = document.getElementById("chkCombo");
+    document.getElementById("opt-sys3").classList.toggle("selected", combo.checked);
+    if (combo.checked) {
+      lines.push({ label: "Combo: 3 Sistemas para sua IA", price: 197 });
+      total += 197;
+    }
+
+    document.querySelectorAll(".single-sys").forEach((cb, i) => {
+      document.getElementById("opt-s" + (i + 1)).classList.toggle("selected", cb.checked);
+      if (cb.checked) {
+        const p = Number(cb.dataset.price);
+        lines.push({ label: "Sistema: " + cb.value, price: p });
+        total += p;
+      }
+    });
+
+    const ul = document.getElementById("summaryLines");
+    ul.innerHTML = lines.map(l => `<li><span>${l.label}</span><strong>R$ ${l.price}</strong></li>`).join("");
+    document.getElementById("totalVal").textContent = "R$ " + total;
+  }
+
+  function handleCheckout(e) {
+    e.preventDefault();
+    const total = document.getElementById("totalVal").textContent;
+    alert("Checkout configurado! Total selecionado: " + total + "\n\nConecte aqui a URL do seu checkout (Kiwify, Hotmart, Stripe ou Whop).");
+  }
+
+  recalc();
+</script>
+</body>
+</html>

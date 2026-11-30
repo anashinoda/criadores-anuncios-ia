@@ -1,0 +1,133 @@
+{
+  "versao": "1.0.0",
+  "formatos": [
+    {
+      "id": "ugc-realista",
+      "numero": "01",
+      "nome": "UGC Realista",
+      "subtitulo": "Personagens com IA falando para a câmera",
+      "duracao_alvo_s": "20-35",
+      "proporcoes": ["9:16", "4:5"],
+      "ideal_para": "Testar múltiplos perfis demográficos, cenários cotidianos e ângulos de dor sem contratar criadores toda semana.",
+      "estrutura": [
+        "0-3s: Gancho visual + frase de quebra de padrão em ambiente real (cozinha, carro, escritório)",
+        "3-12s: Identificação da dor cotidiana com microgesto natural",
+        "12-24s: Demonstração do mecanismo/produto em uso real (não catálogo)",
+        "24-32s: Prova concreta ou contraste antes/depois + CTA conversacional"
+      ],
+      "dica_realismo": "Use enquadramento levemente fora de centro, luz lateral de janela e câmera na mão com micro-oscilação natural."
+    },
+    {
+      "id": "seu-clone",
+      "numero": "02",
+      "nome": "Seu Clone Digital",
+      "subtitulo": "Sua imagem e sua voz sem precisar filmar",
+      "duracao_alvo_s": "25-45",
+      "proporcoes": ["9:16", "16:9"],
+      "ideal_para": "Fundadores, especialistas, infoprodutores e marcas pessoais que querem aparecer em vários cenários e idiomas sem regravar.",
+      "estrutura": [
+        "0-3s: Plano médio-fechado com expressão de conversa real",
+        "3-15s: Tese contraintuitiva ou história rápida de autoridade",
+        "15-35s: Explicação clara com corte para B-roll ou tela do produto",
+        "35-45s: Convite direto com chamada para ação específica"
+      ],
+      "dica_realismo": "Treine/referencie 6 a 10 fotos suas em ângulos e luzes diferentes (sem filtro excessivo) e valide consentimento explícito na clonagem de voz."
+    },
+    {
+      "id": "voz-em-off",
+      "numero": "03",
+      "nome": "Voz em Off + Cenas",
+      "subtitulo": "Histórias e demonstrações guiadas por narração",
+      "duracao_alvo_s": "25-40",
+      "proporcoes": ["9:16", "4:5", "16:9"],
+      "ideal_para": "E-commerce, produtos físicos, apps e serviços visuais onde o protagonista é a transformação em cena.",
+      "estrutura": [
+        "0-3s: Cena de alto impacto sensorial ou problema óbvio + narração curta",
+        "3-15s: Sequência rápida de 3 a 5 cortes (2-3s cada) mostrando o produto em uso",
+        "15-30s: Benefício principal + quebra de objeção silenciosa na tela",
+        "30-40s: Oferta clara + CTA visual no último quadro"
+      ],
+      "dica_realismo": "Sincronize cada mudança de cena a um verbo ou quebra de frase da narração; nunca deixe um clipe parado por mais de 3,5 segundos."
+    },
+    {
+      "id": "animados",
+      "numero": "04",
+      "nome": "Anúncios Animados",
+      "subtitulo": "Histórias, metáforas e explicativos em movimento",
+      "duracao_alvo_s": "30-45",
+      "proporcoes": ["9:16", "16:9"],
+      "ideal_para": "Explicar mecanismos invisíveis, serviços complexos, SaaS, finanças ou quebrar a cegueira de feed com estética diferenciada.",
+      "estrutura": [
+        "0-3s: Pergunta visual impossível de ignorar ou metáfora animada",
+        "3-18s: Passo a passo do problema transformado em analogia visual simples",
+        "18-35s: Demonstração da solução (UI animada ou personagem)",
+        "35-45s: Resumo visual + CTA limpo"
+      ],
+      "dica_realismo": "Escolha um único estilo consistente (Motion Flat, Paper Cutout, 3D Studio, Whiteboard ou Kinetic Typography) em todo o criativo."
+    },
+    {
+      "id": "podcast",
+      "numero": "05",
+      "nome": "Formato Podcast",
+      "subtitulo": "Clima de entrevista real que gera autoridade imediata",
+      "duracao_alvo_s": "25-45",
+      "proporcoes": ["9:16", "4:5"],
+      "ideal_para": "Produtos de ticket médio/alto, educação, saúde/bem-estar e B2B que dependem de credibilidade conversacional.",
+      "estrutura": [
+        "0-4s: Corte no meio de uma frase forte ('A verdade é que ninguém conta isso...')",
+        "4-18s: Resposta didática olhando levemente fora do eixo da câmera (para o entrevistador)",
+        "18-35s: Insight prático que conecta naturalmente ao produto/método",
+        "35-45s: Gancho final de curiosidade + legenda CTA"
+      ],
+      "dica_realismo": "Microfone dinâmico no quadro (ex.: estilo broadcast), fone opcional, luz quente de fundo (prática) e olhar 15° fora da lente."
+    },
+    {
+      "id": "dualcast",
+      "numero": "06",
+      "nome": "DualCast (Dois Personagens)",
+      "subtitulo": "Diálogo dinâmico para quebrar objeções ao vivo",
+      "duracao_alvo_s": "25-40",
+      "proporcoes": ["9:16"],
+      "ideal_para": "Combater ceticismo ('mas isso não é caro?', 'não funciona para mim') usando um personagem cético e outro que demonstra.",
+      "estrutura": [
+        "0-4s: Personagem A faz a objeção exata que o público pensa",
+        "4-15s: Personagem B rebate com número, demonstração ou exemplo real",
+        "15-28s: Personagem A insiste na segunda objeção; B fecha o raciocínio",
+        "28-38s: Virada de convencimento + CTA natural"
+      ],
+      "dica_realismo": "Mantenha contraste visual claro entre os dois personagens (roupas, tom de voz e ritmo de fala distintos) e corte exatamente nas reações."
+    },
+    {
+      "id": "trends",
+      "numero": "07",
+      "nome": "Trends & Referências Adaptadas",
+      "subtitulo": "Estruturas virais traduzidas para o seu produto",
+      "duracao_alvo_s": "15-30",
+      "proporcoes": ["9:16"],
+      "ideal_para": "Baixar CPM/CPC pegando carona em linguagens nativas que o público já está habituado a assistir no feed.",
+      "estrutura": [
+        "0-3s: Reconhecimento imediato do formato (POV, tela dividida, '3 sinais de que...', unboxing rápido)",
+        "3-15s: Desenvolvimento acelerado adaptado 100% à dor do seu nicho",
+        "15-25s: Punchline / virada conectada ao produto",
+        "25-30s: CTA enxuto no estilo nativo da plataforma"
+      ],
+      "dica_realismo": "Extraia apenas a mecânica de ritmo e estrutura da referência — nunca copie texto, marca ou identidade alheia."
+    },
+    {
+      "id": "estaticos",
+      "numero": "08",
+      "nome": "Estáticos & Carrosséis",
+      "subtitulo": "Peças de leitura instantânea para Feed e Stories",
+      "duracao_alvo_s": "estatico",
+      "proporcoes": ["4:5", "1:1", "9:16"],
+      "ideal_para": "Escalar testes de promessa/headline rápido e barato, remarketing e comparação direta ('Nós vs. Alternativa').",
+      "estrutura": [
+        "Hierarquia 1: Visual de alto contraste ou comparativo 'Antes vs Depois / Sem vs Com'",
+        "Hierarquia 2: Headline de até 7 palavras legível em 1 segundo no celular",
+        "Hierarquia 3: Subtítulo ou selo de prova concreta",
+        "Hierarquia 4: Botão/CTA visual fora da safe zone inferior"
+      ],
+      "dica_realismo": "Deixe pelo menos 35% de espaço limpo, nunca gere texto complexo dentro da IA de imagem (aplique a tipografia na camada de design)."
+    }
+  ]
+}

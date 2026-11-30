@@ -1,0 +1,78 @@
+{
+  "versao": "1.0.0",
+  "principio_anti_plastico": "Um avatar parece IA quando fica centralizado, perfeitamente iluminado, olhando fixo para a lente e sem movimento secundário. Realismo nasce de microgestos humanos, imperfeições controladas de câmera e interação real com o ambiente.",
+  "categorias": {
+    "abertura_gancho": [
+      "Ajustando rapidamente o celular apoiado na mesa antes de começar a falar",
+      "Aproximando o rosto levemente da lente como se contasse um segredo",
+      "Pausa curta respirando fundo e soltando um meio sorriso incrédulo",
+      "Segurando uma xícara de café, dando um gole pequeno antes da primeira frase",
+      "Olhando brevemente para o lado como se conferisse algo e voltando para a câmera",
+      "Caminhando em corredor ou calçada enquanto segura o celular em modo selfie",
+      "Ajeitando os óculos com o dedo indicador enquanto franze de leve a testa",
+      "Apontando com o polegar para trás, indicando um objeto ou tela no fundo",
+      "Virando a cadeira do escritório na direção da câmera no primeiro segundo",
+      "Limpando a garganta discretamente e inclinando o corpo para frente"
+    ],
+    "maos_e_enfase": [
+      "Contando pontos nos dedos (um, dois, três) no ritmo da frase",
+      "Fazendo aspas no ar com as duas mãos ao ironizar uma objeção comum",
+      "Abrindo as palmas das mãos em gesto de transparência e honestidade",
+      "Tocando de leve no peito ao falar de experiência pessoal",
+      "Desenhando uma curva imaginária no ar ao explicar queda de custo ou crescimento",
+      "Juntando as pontas dos dedos em pinça para enfatizar precisão",
+      "Balançando a mão lateralmente em sinal de 'esquece isso / não funciona'",
+      "Apoiando o queixo brevemente na mão ao simular dúvida do cliente",
+      "Segurando uma caneta e girando entre os dedos durante explicação didática",
+      "Estalando os dedos discretamente na virada do roteiro"
+    ],
+    "interacao_produto": [
+      "Girando a embalagem lentamente para mostrar textura e rótulo sem esconder com os dedos",
+      "Abrindo a tampa/caixa com som natural e olhando para o produto antes de olhar para a câmera",
+      "Mostrando a tela do celular inclinada de leve para evitar reflexo estourado",
+      "Aplicando ou testando o produto no dorso da mão ou sobre a bancada",
+      "Colocando o produto ao lado de um objeto comum para dar noção real de escala",
+      "Aproximando o produto da câmera por 1,5s e recuando para retomar o rosto",
+      "Preparando a bebida/receita enquanto fala olhando alternadamente para o copo e a lente",
+      "Organizando dois itens lado a lado na mesa para comparação visual direta",
+      "Folheando um caderno ou guia impresso enquanto aponta para uma página",
+      "Digitando uma linha curta no notebook e virando o rosto para explicar o resultado"
+    ],
+    "expressoes_faciais": [
+      "Sobrancelha levemente erguida em tom de curiosidade cética",
+      "Sorriso curto com o canto da boca ao revelar um truque simples",
+      "Piscada natural irregular (nunca olhar fixo robótico)",
+      "Pequeno aceno afirmativo com a cabeça enquanto conclui um argumento",
+      "Expressão de alívio relaxando os ombros ao apresentar a solução",
+      "Olhar rápido para baixo (como lembrando de um número) e retorno à lente",
+      "Franzir suave entre as sobrancelhas ao descrever a frustração do problema",
+      "Inclinação lateral de cabeça de 8-12 graus demonstrando empatia",
+      "Micro-riso espontâneo no meio de uma frase cotidiana",
+      "Olhar 15 graus fora do eixo da câmera (ideal para formato Podcast/Entrevista)"
+    ],
+    "cenarios_cotidianos": [
+      "Cozinha brasileira moderna com luz natural lateral da janela e fundo levemente desfocado",
+      "Interior de carro estacionado com luz difusa do para-brisa (estética UGC clássico)",
+      "Mesa de home office com notebook aberto, luminária quente e planta desfocada atrás",
+      "Sofá de sala com almofada neutra e iluminação natural de fim de tarde",
+      "Estúdio de podcast compacto com microfone dinâmico, luz prática âmbar/violeta suave",
+      "Cafeteria tranquila com movimento discreto fora de foco ao fundo",
+      "Bancada de loja/ateliê com caixas de envio e luz mista natural + teto",
+      "Varanda ou rua arborizada em hora dourada com profundidade natural",
+      "Academia iluminada fora de horário de pico com câmera apoiada em banco",
+      "Quarto minimalista com luz de janela lateral e parede texturizada"
+    ],
+    "camera_e_textura_real": [
+      "Filmado em smartphone 24mm/28mm, leve tremor orgânico de mão (handheld micro-shake)",
+      "Pele com textura real: poros sutis, linhas de expressão naturais, sem efeito airbrush",
+      "Luz natural imperfeita: um lado do rosto 20% mais sombreado que o outro",
+      "Profundidade de campo moderada (f/2.2-f/2.8 de celular, sem bokeh artificial exagerado)",
+      "Enquadramento levemente assimétrico (regra dos terços, rosto um pouco acima do centro)",
+      "Roupa cotidiana com dobras naturais (camiseta algodão, camisa linho, moletom neutro)",
+      "Cabelo com alguns fios soltos reais reagindo ao movimento da cabeça",
+      "Balanço de branco levemente quente (5200K-5600K) sem color grading de cinema comercial",
+      "Áudio de ambiente sutil coerente com o local (nunca vácuo artificial completo)",
+      "Cortes limpos entre frases com variação sutil de plano (1.0x para 1.08x)"
+    ]
+  }
+}

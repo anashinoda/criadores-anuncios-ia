@@ -1,0 +1,50 @@
+{
+  "nome": "Criadores Studio",
+  "submarca": "Criadores Studio — Anúncios com IA",
+  "arroba": "@criadoresstudio",
+  "nicho": "anúncios com IA, criativos para Meta Ads e vídeos automatizados",
+  "slogan": "Anúncios que vendem. Sem precisar filmar.",
+  "cores": {
+    "primaria": "#6C5CE7",
+    "destaque": "#00F5D4",
+    "alerta": "#FF4D6D",
+    "fundo_escuro": "#080B14",
+    "superficie": "#101626",
+    "fundo_claro": "#F6F2EA",
+    "texto_claro": "#F8FAFC",
+    "texto_secundario": "#94A3B8",
+    "texto_escuro": "#111827"
+  },
+  "tipografia": {
+    "titulo": "Montserrat, Inter, system-ui, sans-serif",
+    "corpo": "Inter, system-ui, sans-serif",
+    "editorial": "Georgia, 'Playfair Display', serif",
+    "mono": "'JetBrains Mono', 'Fira Code', monospace"
+  },
+  "simbolo": "CS",
+  "voz": {
+    "provedor": "edge-tts",
+    "voz": "pt-BR-AntonioNeural",
+    "voz_feminina": "pt-BR-FranciscaNeural",
+    "velocidade": "+10%",
+    "tom": "+0Hz"
+  },
+  "legenda": {
+    "ativo": true,
+    "palavras_por_bloco": 3,
+    "cor_ativa": "#00F5D4",
+    "cor_texto": "#FFFFFF",
+    "posicao_y_pct": 74,
+    "tamanho_px": 62
+  },
+  "tom_de_voz": "Direto, prático, transparente e conversacional em português do Brasil. Sem promessas irreais, sem letras miúdas escondidas e sem clichês de IA.",
+  "palavras_proibidas": [
+    "revolucionário",
+    "mergulhar fundo",
+    "no mundo de hoje",
+    "fique até o final",
+    "segredo oculto",
+    "dinheiro fácil"
+  ],
+  "cta_padrao": "Comece a testar novos criativos toda semana com o Criadores Studio."
+}

@@ -1,0 +1,46 @@
+{
+  "versao": "1.0.0",
+  "filosofia": "Pague apenas pelo que gerar (pay-as-you-go), direto nos modelos base ou roteadores de API, evitando mensalidades fixas caras de plataformas intermediárias que apenas revendem os mesmos modelos com markup.",
+  "camadas": {
+    "imagem_base_personagem_e_produto": {
+      "objetivo": "Gerar o primeiro frame (keyframe) com consistência facial e do produto antes de animar.",
+      "estrategia_custo": "Sempre valide a composição na imagem estática (custa frações de centavo) antes de gastar créditos gerando vídeo.",
+      "rotas_pay_as_you_go": [
+        "APIs diretas / roteadores por uso (fal.ai, Replicate, Wavespeed, Google AI Studio / Vertex)",
+        "Modelos recomendados para realismo de celular: Flux (Dev/Pro/Kontext), Nano Banana / Imagen, Seedream / Ideogram (para layouts com texto)"
+      ]
+    },
+    "video_e_avatar_falando": {
+      "objetivo": "Transformar o keyframe aprovado em clipes de 5 a 10 segundos com fala, lip-sync e microgestos.",
+      "estrategia_custo": "Evite usar o modelo mais caro do mercado em todas as cenas. Use modelos custo-benefício para falas de câmera e reserve modelos pesados só para planos hero de produto.",
+      "estimativa_referencia_usd": {
+        "clipe_5_a_10s_direto_api": "0.15 a 0.45 USD por geração (varia por modelo e resolução)",
+        "orcamento_teste_inicial": "5 a 10 USD de saldo pré-pago sem assinatura mensal",
+        "aviso_transparente": "Sempre considere taxa de descarte (2 a 3 tentativas por cena aprovada) ao calcular o custo real de um anúncio pronto."
+      }
+    },
+    "voz_e_narracao": {
+      "opcoes": [
+        {
+          "nome": "edge-tts (Gratuito)",
+          "custo": "US$ 0",
+          "uso_ideal": "Reels animados, vídeos explicativos de site, voz em off e testes rápidos de roteiro em PT-BR (AntonioNeural, FranciscaNeural, ThalitaNeural)."
+        },
+        {
+          "nome": "Clonagem de voz própria (ex.: ElevenLabs / APIs de TTS)",
+          "custo": "Plano inicial opcional (~US$ 5–11/mês) ou pay-as-you-go por caractere",
+          "uso_ideal": "Clone pessoal com a própria voz do criador/fundador (exige consentimento verificável do titular da voz)."
+        }
+      ]
+    },
+    "montagem_e_automacao": {
+      "opcoes": [
+        {
+          "nome": "Sistema Local Criadores Studio (FFmpeg + Python + HTML5/Canvas)",
+          "custo": "US$ 0 de software adicional (roda com sua IA: Claude Code, Codex ou Cursor)",
+          "uso_ideal": "Cortes de silêncio, zoom dinâmico, legendas da marca, normalização -14 LUFS, Reels animados e Vídeos Explicativos de site em 16:9 e 9:16."
+        }
+      ]
+    }
+  }
+}
