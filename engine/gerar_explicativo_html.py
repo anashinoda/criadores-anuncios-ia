@@ -499,9 +499,11 @@ def main() -> int:
         marca = json.loads(Path(args.marca).read_text(encoding="utf-8"))
 
     cores_marca = marca.get("cores", {})
+    cores_detectadas = briefing.get("cores_detectadas") or []
     primary = (
-        briefing.get("cores_detectadas", [None])[0]
-        or cores_marca.get("primaria", "#6C5CE7")
+        cores_detectadas[0]
+        if cores_detectadas
+        else cores_marca.get("primaria", "#6C5CE7")
     )
     accent = cores_marca.get("destaque", "#00F5D4")
 
