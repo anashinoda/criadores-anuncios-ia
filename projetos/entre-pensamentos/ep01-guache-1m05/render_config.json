@@ -1,0 +1,53 @@
+{
+  "titulo": "Entre Pensamentos — Ep. 01: Por que ensaiamos conversas na cabeça? (1:12)",
+  "duracao_s": 72.2,
+  "audio": "projetos/entre-pensamentos/ep01-guache-1m05/voz_masculina.mp3",
+  "palavras_json": "projetos/entre-pensamentos/ep01-guache-1m05/palavras.json",
+  "legenda_y": 1690,
+  "cenas": [
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_01.jpg",
+      "start": 0.00,
+      "end": 6.00,
+      "motion": "zoom_in",
+      "steam": [700, 990]
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_02.jpg",
+      "start": 6.00,
+      "end": 21.10,
+      "motion": "pan_right"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_03.jpg",
+      "start": 21.10,
+      "end": 41.50,
+      "motion": "zoom_in"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_04.jpg",
+      "start": 41.50,
+      "end": 52.90,
+      "motion": "pan_left"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_05.jpg",
+      "start": 52.90,
+      "end": 59.00,
+      "motion": "zoom_out"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_06.jpg",
+      "start": 59.00,
+      "end": 64.55,
+      "motion": "zoom_in"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_07.jpg",
+      "start": 64.55,
+      "end": 72.20,
+      "motion": "zoom_out",
+      "steam": [435, 980]
+    }
+  ]
+}
