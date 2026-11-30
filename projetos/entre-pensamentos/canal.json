@@ -1,0 +1,43 @@
+{
+  "canal": "Entre Pensamentos",
+  "nicho": "Psicologia e comportamento humano cotidiano",
+  "formato": "YouTube Shorts 9:16 (1080x1920)",
+  "duracao_alvo_s": "45-55",
+  "tagline": "Entenda o que acontece dentro da sua mente.",
+  "frase_identidade": "Você já percebeu isso em si mesmo?",
+  "encerramento_recorrente": "Agora você sabe um pouco mais sobre como sua mente funciona.",
+  "paleta": {
+    "areia": "#E9DFD0",
+    "azul_profundo": "#26384B",
+    "terracota": "#C77C61",
+    "verde_salvia": "#A7B8A2",
+    "off_white": "#F7F4EF"
+  },
+  "estilo_visual": {
+    "motor": "Three.js 3D Minimalista",
+    "personagens": "Humanos simplificados, formas arredondadas, acabamento fosco, sem detalhes faciais complexos, expressividade via linguagem corporal",
+    "texto_nas_imagens": false,
+    "legendas_separadas_srt": true,
+    "cenarios": ["quarto", "cozinha", "sala", "escritorio", "rua", "ambiente_social"]
+  },
+  "narracao": {
+    "genero": "feminina",
+    "voz_edge_tts": "pt-BR-FranciscaNeural",
+    "velocidade": "+4%",
+    "tom": "+0Hz",
+    "estilo": "Natural, envolvente, calma e curiosa — sem tom artificial ou dramático"
+  },
+  "linhas_editoriais": [
+    "Você já fez isso?",
+    "Sua mente explica",
+    "Entre pessoas",
+    "Pequenos hábitos"
+  ],
+  "diretrizes_editoriais": [
+    "Usar apenas conceitos psicológicos e pesquisas científicas confiáveis e verificadas",
+    "Nunca inventar estudos, estatísticas, diagnósticos ou explicações",
+    "Evitar generalizações absolutas ('todo mundo faz')",
+    "Nunca patologizar comportamentos cotidianos",
+    "Sem texto dentro dos frames 3D (legendas sempre separadas para edição)"
+  ]
+}

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entre Pensamentos — Ep. 01 (3D Minimalista · 9:16)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #1B2430;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    #stage-wrap {
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+    body.render-mode #hud { display: none !important; }
+    body.render-mode canvas { width: 100vw !important; height: 100vh !important; box-shadow: none; }
+    #hud {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(38, 56, 75, 0.90); backdrop-filter: blur(12px);
+      border: 1px solid rgba(247, 244, 239, 0.16);
+      padding: 10px 16px; border-radius: 99px; color: #F7F4EF; font-size: 13px; z-index: 10;
+    }
+    #hud button {
+      background: #C77C61; color: #F7F4EF; border: none; padding: 7px 14px;
+      border-radius: 99px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    #hud input[type="range"] { width: 180px; accent-color: #C77C61; }
+  </style>
+</head>
+<body>
+<div id="stage-wrap">
+  <canvas id="gl"></canvas>
+</div>
+<div id="hud">
+  <button id="btnPlay" onclick="togglePlay()">▶ Reproduzir</button>
+  <input id="scrubber" type="range" min="0" max="47.6" step="0.05" value="0" oninput="seekTo(this.value)" />
+  <span id="timeTxt">00:00 / 00:47</span>
+</div>
+
+<script src="../vendor/three.min.js"></script>
+<script>
+// Paleta oficial Entre Pensamentos (zero texto nas imagens 3D!)
+const C = {
+  areia: 0xE9DFD0,
+  azul: 0x26384B,
+  terracota: 0xC77C61,
+  salvia: 0xA7B8A2,
+  offwhite: 0xF7F4EF,
+  madeiraSuave: 0xD6C3AC
+};
+
+const TOTAL_DUR = 47.6;
+const params = new URLSearchParams(location.search);
+const isRenderMode = params.get("render") === "1";
+if (isRenderMode) document.body.classList.add("render-mode");
+
+const W = parseInt(params.get("w") || "1080", 10);
+const H = parseInt(params.get("h") || "1920", 10);
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  preserveDrawingBuffer: true,
+  powerPreference: "high-performance"
+});
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+function fitCanvas() {
+  if (isRenderMode) return;
+  const scale = Math.min((window.innerWidth - 32) / W, (window.innerHeight - 96) / H);
+  canvas.style.width = Math.round(W * scale) + "px";
+  canvas.style.height = Math.round(H * scale) + "px";
+}
+window.addEventListener("resize", fitCanvas);
+fitCanvas();
+
+function matte(color, roughness = 0.84, opts = {}) {
+  return new THREE.MeshStandardMaterial(Object.assign({
+    color,
+    roughness,
+    metalness: 0.0
+  }, opts));
+}
+
+function softBox(w, h, d, color, roughness = 0.85) {
+  const shape = new THREE.Shape();
+  const r = Math.min(w, h) * 0.16;
+  const x = -w / 2, y = -h / 2;
+  shape.moveTo(x + r, y);
+  shape.lineTo(x + w - r, y);
+  shape.quadraticCurveTo(x + w, y, x + w, y + r);
+  shape.lineTo(x + w, y + h - r);
+  shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  shape.lineTo(x + r, y + h);
+  shape.quadraticCurveTo(x, y + h, x, y + h - r);
+  shape.lineTo(x, y + r);
+  shape.quadraticCurveTo(x, y, x + r, y);
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: Math.max(0.02, d - r * 0.6),
+    bevelEnabled: true,
+    bevelSegments: 4,
+    steps: 1,
+    bevelSize: r * 0.32,
+    bevelThickness: r * 0.32
+  });
+  geo.center();
+  const m = new THREE.Mesh(geo, matte(color, roughness));
+  m.castShadow = true;
+  m.receiveShadow = true;
+  return m;
+}
+
+// Personagem 3D minimalista fosco, formas arredondadas orgânicas, sem detalhes faciais complexos
+function createCharacter(bodyColor = C.offwhite, accentColor = C.terracota, opacity = 1.0) {
+  const root = new THREE.Group();
+  const bodyMat = matte(bodyColor, 0.80, opacity < 1 ? { transparent: true, opacity } : {});
+  const accMat = matte(accentColor, 0.82, opacity < 1 ? { transparent: true, opacity } : {});
+
+  const torsoPivot = new THREE.Group();
+  torsoPivot.position.y = 1.06;
+  root.add(torsoPivot);
+
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 0.54, 18, 32), bodyMat);
+  torso.castShadow = true;
+  torso.receiveShadow = true;
+  torsoPivot.add(torso);
+
+  // Pescoço sutil + gola minimalista
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.16, 20), bodyMat);
+  neck.position.y = 0.48;
+  torsoPivot.add(neck);
+
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.048, 14, 32), accMat);
+  collar.rotation.x = Math.PI / 2;
+  collar.position.y = 0.43;
+  collar.castShadow = true;
+  torsoPivot.add(collar);
+
+  // Cabeça esférica lisa fosca
+  const headPivot = new THREE.Group();
+  headPivot.position.y = 0.54;
+  torsoPivot.add(headPivot);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 36, 28), bodyMat);
+  head.position.y = 0.30;
+  head.scale.set(0.95, 1.04, 0.95);
+  head.castShadow = true;
+  head.receiveShadow = true;
+  headPivot.add(head);
+
+  // Braços articulados com ombro arredondado integrado
+  function makeArm(side) {
+    const shoulder = new THREE.Group();
+    shoulder.position.set(side * 0.41, 0.31, 0);
+
+    const joint = new THREE.Mesh(new THREE.SphereGeometry(0.125, 20, 16), bodyMat);
+    shoulder.add(joint);
+
+    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.38, 12, 20), bodyMat);
+    upper.position.y = -0.22;
+    upper.castShadow = true;
+    shoulder.add(upper);
+
+    const elbow = new THREE.Group();
+    elbow.position.y = -0.44;
+    shoulder.add(elbow);
+
+    const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.34, 12, 20), bodyMat);
+    fore.position.y = -0.19;
+    fore.castShadow = true;
+    elbow.add(fore);
+
+    torsoPivot.add(shoulder);
+    return { shoulder, elbow };
+  }
+  const leftArm = makeArm(-1);
+  const rightArm = makeArm(1);
+
+  function makeLeg(side) {
+    const hip = new THREE.Group();
+    hip.position.set(side * 0.17, 0.62, 0);
+
+    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.128, 0.38, 12, 20), accMat);
+    thigh.position.y = -0.22;
+    thigh.castShadow = true;
+    hip.add(thigh);
+
+    const knee = new THREE.Group();
+    knee.position.y = -0.46;
+    hip.add(knee);
+
+    const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.115, 0.38, 12, 20), accMat);
+    shin.position.y = -0.22;
+    shin.castShadow = true;
+    knee.add(shin);
+
+    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.125, 18, 14), matte(C.azul, 0.85, opacity < 1 ? { transparent: true, opacity } : {}));
+    foot.scale.set(0.95, 0.62, 1.35);
+    foot.position.set(0, -0.45, 0.06);
+    foot.castShadow = true;
+    knee.add(foot);
+
+    root.add(hip);
+    return { hip, knee };
+  }
+  const leftLeg = makeLeg(-1);
+  const rightLeg = makeLeg(1);
+
+  return { root, torsoPivot, headPivot, leftArm, rightArm, leftLeg, rightLeg };
+}
+
+function setSittingPose(ch, sit = true) {
+  if (sit) {
+    ch.leftLeg.hip.rotation.x = -Math.PI / 2.15;
+    ch.rightLeg.hip.rotation.x = -Math.PI / 2.15;
+    ch.leftLeg.knee.rotation.x = Math.PI / 2.15;
+    ch.rightLeg.knee.rotation.x = Math.PI / 2.15;
+  } else {
+    ch.leftLeg.hip.rotation.x = 0;
+    ch.rightLeg.hip.rotation.x = 0;
+    ch.leftLeg.knee.rotation.x = 0;
+    ch.rightLeg.knee.rotation.x = 0;
+  }
+}
+
+function makeBaseScene(bgHex, keyCol, keyInt, fillCol, fillInt, rimCol, rimInt) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(bgHex);
+  scene.fog = new THREE.Fog(bgHex, 16, 32);
+
+  const hemi = new THREE.HemisphereLight(0xFFFDF8, bgHex, 0.72);
+  scene.add(hemi);
+
+  const key = new THREE.DirectionalLight(keyCol, keyInt);
+  key.position.set(4.5, 8.5, 6.5);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.near = 1;
+  key.shadow.camera.far = 26;
+  key.shadow.camera.left = -6.5;
+  key.shadow.camera.right = 6.5;
+  key.shadow.camera.top = 7.5;
+  key.shadow.camera.bottom = -5;
+  key.shadow.bias = -0.0005;
+  key.shadow.radius = 4;
+  scene.add(key);
+
+  const fill = new THREE.DirectionalLight(fillCol, fillInt);
+  fill.position.set(-6, 4.5, 5);
+  scene.add(fill);
+
+  const rim = new THREE.DirectionalLight(rimCol, rimInt);
+  rim.position.set(0, 6, -7);
+  scene.add(rim);
+
+  const cam = new THREE.PerspectiveCamera(34, W / H, 0.1, 60);
+  return { scene, cam };
+}
+
+// =========================================================================
+// CENA 1 (0.00s - 4.77s) — QUARTO TRANQUILO À NOITE (GANCHO)
+// =========================================================================
+const s1 = (() => {
+  const { scene, cam } = makeBaseScene(C.areia, 0xFFEBD6, 1.45, 0x9BB3CC, 0.85, 0xFFDFC4, 0.9);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), matte(0xDDD0BE, 0.92));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const wallBack = new THREE.Mesh(new THREE.PlaneGeometry(20, 15), matte(C.areia, 0.95));
+  wallBack.position.set(0, 5.5, -2.6);
+  wallBack.receiveShadow = true;
+  scene.add(wallBack);
+
+  // Janela noturna em Azul Profundo (#26384B) bem visível com moldura Off-white + lua
+  const winFrame = softBox(1.95, 2.55, 0.14, C.offwhite, 0.88);
+  winFrame.position.set(-0.92, 3.85, -2.52);
+  scene.add(winFrame);
+
+  const winGlass = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.62, 2.22),
+    matte(C.azul, 0.65, { emissive: 0x162436, emissiveIntensity: 0.35 })
+  );
+  winGlass.position.set(-0.92, 3.85, -2.41);
+  scene.add(winGlass);
+
+  const moon = new THREE.Mesh(
+    new THREE.SphereGeometry(0.20, 28, 24),
+    matte(C.offwhite, 0.4, { emissive: C.offwhite, emissiveIntensity: 0.55 })
+  );
+  moon.position.set(-0.52, 4.42, -2.28);
+  scene.add(moon);
+
+  // Cama arredondada Off-white + manta Azul Profundo + travesseiro Sálvia
+  const bedBase = softBox(3.1, 0.52, 2.4, C.madeiraSuave, 0.88);
+  bedBase.position.set(-0.1, 0.32, -0.7);
+  scene.add(bedBase);
+  const mattress = softBox(2.95, 0.40, 2.25, C.offwhite, 0.92);
+  mattress.position.set(-0.1, 0.76, -0.7);
+  scene.add(mattress);
+  const blanket = softBox(1.85, 0.44, 2.32, C.azul, 0.92);
+  blanket.position.set(0.45, 0.77, -0.7);
+  scene.add(blanket);
+  const pillow = softBox(0.90, 0.26, 0.62, C.salvia, 0.92);
+  pillow.position.set(-0.88, 1.05, -1.35);
+  scene.add(pillow);
+
+  // Criado-mudo + abajur Terracota aceso à direita (dentro do quadro!)
+  const stand = softBox(0.76, 0.82, 0.72, C.madeiraSuave, 0.88);
+  stand.position.set(1.75, 0.42, -1.25);
+  scene.add(stand);
+  const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.28, 24), matte(C.terracota, 0.75));
+  lampBase.position.set(1.75, 0.98, -1.25);
+  lampBase.castShadow = true;
+  scene.add(lampBase);
+  const lampShade = new THREE.Mesh(
+    new THREE.ConeGeometry(0.28, 0.34, 28),
+    matte(C.offwhite, 0.55, { emissive: 0xF5D7B8, emissiveIntensity: 0.50 })
+  );
+  lampShade.position.set(1.75, 1.28, -1.25);
+  scene.add(lampShade);
+  const lampLight = new THREE.PointLight(0xFFD6A8, 1.9, 7);
+  lampLight.position.set(1.65, 1.38, -0.95);
+  scene.add(lampLight);
+
+  // Personagem sentado na beira da cama
+  const ch = createCharacter(C.offwhite, C.terracota);
+  ch.root.position.set(-0.22, 0.48, 0.28);
+  ch.root.rotation.y = 0.18;
+  setSittingPose(ch, true);
+  scene.add(ch.root);
+
+  // 3 esferas minimalistas de pensamento flutuando
+  const orbs = [
+    { r: 0.085, col: C.terracota, base: [0.42, 2.82, 0.2], phase: 0 },
+    { r: 0.13,  col: C.salvia,    base: [0.72, 3.18, 0.15], phase: 1.4 },
+    { r: 0.18,  col: C.azul,      base: [0.45, 3.62, 0.10], phase: 2.6 }
+  ].map(o => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(o.r, 28, 24), matte(o.col, 0.68));
+    m.castShadow = true;
+    scene.add(m);
+    return Object.assign(o, { mesh: m });
+  });
+
+  return {
+    scene, cam,
+    update(lt) {
+      const p = Math.min(1, lt / 4.77);
+      cam.position.set(0.18 - p * 0.25, 2.65 + Math.sin(lt * 0.5) * 0.04, 9.1 - p * 0.55);
+      cam.lookAt(0.12, 2.10, -0.35);
+
+      ch.torsoPivot.scale.y = 1 + Math.sin(lt * 1.9) * 0.018;
+      ch.headPivot.rotation.z = -0.14 + Math.sin(lt * 1.1) * 0.05;
+      ch.headPivot.rotation.y = -0.16 + Math.sin(lt * 0.7) * 0.10;
+      ch.headPivot.rotation.x = 0.07;
+
+      ch.rightArm.shoulder.rotation.x = -1.25 - Math.sin(lt * 1.2) * 0.06;
+      ch.rightArm.shoulder.rotation.z = 0.25;
+      ch.rightArm.elbow.rotation.x = -1.30;
+
+      ch.leftArm.shoulder.rotation.x = -0.35;
+      ch.leftArm.shoulder.rotation.z = -0.16;
+      ch.leftArm.elbow.rotation.x = -0.3;
+
+      orbs.forEach((o, i) => {
+        const appear = Math.min(1, Math.max(0, (lt - 0.35 - i * 0.42) / 0.65));
+        const s = appear * (1 + Math.sin(lt * 2.2 + o.phase) * 0.06);
+        o.mesh.scale.setScalar(Math.max(0.001, s));
+        o.mesh.position.set(
+          o.base[0] + Math.sin(lt * 1.1 + o.phase) * 0.07,
+          o.base[1] + Math.cos(lt * 1.4 + o.phase) * 0.09,
+          o.base[2]
+        );
+      });
+    }
+  };
+})();
+
+// =========================================================================
+// CENA 2 (4.77s - 13.18s) — COZINHA MINIMALISTA DIURNA (IDENTIFICAÇÃO)
+// =========================================================================
+const s2 = (() => {
+  const { scene, cam } = makeBaseScene(C.offwhite, 0xFFF9EE, 1.80, 0xDCE7E0, 0.95, 0xFFE9D2, 0.85);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), matte(C.areia, 0.92));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(20, 15), matte(C.salvia, 0.92));
+  wall.position.set(0, 5.5, -2.5);
+  wall.receiveShadow = true;
+  scene.add(wall);
+
+  const shelf = softBox(3.1, 0.14, 0.52, C.areia, 0.86);
+  shelf.position.set(0, 3.58, -2.18);
+  scene.add(shelf);
+  [[-0.95, C.offwhite, 0.21], [-0.42, C.terracota, 0.17], [0.88, C.azul, 0.23]].forEach(([x, col, h]) => {
+    const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, h * 2, 24), matte(col, 0.78));
+    jar.position.set(x, 3.65 + h, -2.16);
+    jar.castShadow = true;
+    scene.add(jar);
+  });
+
+  const counter = softBox(4.0, 1.35, 1.22, C.offwhite, 0.88);
+  counter.position.set(0, 0.68, 0.35);
+  scene.add(counter);
+
+  // Caneca Terracota com alça arredondada
+  const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.26, 24), matte(C.terracota, 0.74));
+  mug.position.set(0.82, 1.48, 0.45);
+  mug.castShadow = true;
+  scene.add(mug);
+  const mugHandle = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.025, 12, 24), matte(C.terracota, 0.74));
+  mugHandle.position.set(0.96, 1.48, 0.45);
+  scene.add(mugHandle);
+
+  // Vasinho Azul Profundo com folhas Sálvia dentro da área segura
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.13, 0.28, 24), matte(C.azul, 0.82));
+  pot.position.set(-0.98, 1.49, 0.32);
+  pot.castShadow = true;
+  scene.add(pot);
+  for (let i = 0; i < 3; i++) {
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.15, 20, 16), matte(C.areia, 0.80));
+    leaf.scale.set(0.65, 1.45, 0.42);
+    leaf.position.set(-0.98 + (i - 1) * 0.12, 1.79 + (i === 1 ? 0.09 : 0), 0.32);
+    leaf.rotation.z = (i - 1) * -0.32;
+    leaf.castShadow = true;
+    scene.add(leaf);
+  }
+
+  const ch = createCharacter(C.offwhite, C.azul);
+  ch.root.position.set(-0.08, 0.56, -0.72);
+  setSittingPose(ch, false);
+  scene.add(ch.root);
+
+  const bubbles = [0, 1, 2].map(i => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.10 + i * 0.035, 24, 20), matte(i === 1 ? C.terracota : C.areia, 0.68));
+    m.castShadow = true;
+    scene.add(m);
+    return m;
+  });
+
+  return {
+    scene, cam,
+    update(lt) {
+      const p = Math.min(1, lt / 8.41);
+      cam.position.set(-0.25 + p * 0.50, 2.72, 8.5 - Math.sin(p * Math.PI) * 0.45);
+      cam.lookAt(0, 2.02, -0.3);
+
+      ch.torsoPivot.rotation.y = Math.sin(lt * 1.1) * 0.16;
+      ch.headPivot.rotation.y = Math.sin(lt * 1.5) * 0.22;
+      ch.headPivot.rotation.x = Math.sin(lt * 2.4) * 0.08;
+      ch.headPivot.rotation.z = Math.cos(lt * 1.3) * 0.08;
+
+      ch.rightArm.shoulder.rotation.x = -0.82 - Math.sin(lt * 2.8) * 0.32;
+      ch.rightArm.shoulder.rotation.z = 0.22 + Math.cos(lt * 2.0) * 0.14;
+      ch.rightArm.elbow.rotation.x = -0.78 - Math.sin(lt * 2.8) * 0.24;
+
+      ch.leftArm.shoulder.rotation.x = -0.52 + Math.cos(lt * 2.2) * 0.22;
+      ch.leftArm.shoulder.rotation.z = -0.18;
+      ch.leftArm.elbow.rotation.x = -0.68;
+
+      bubbles.forEach((b, i) => {
+        const s = 0.78 + 0.22 * Math.sin(lt * 2.2 - i * 0.9);
+        b.scale.setScalar(s);
+        b.position.set(0.68 + i * 0.24, 2.52 + i * 0.24 + Math.sin(lt * 2.0 + i) * 0.08, -0.45);
+      });
+    }
+  };
+})();
+
+// =========================================================================
+// CENA 3 (13.18s - 25.24s) — SALA DE ENSAIO MENTAL (INTERAÇÕES IMAGINADAS)
+// =========================================================================
+const s3 = (() => {
+  const { scene, cam } = makeBaseScene(C.azul, 0xFFF3E2, 1.75, 0x7A93AC, 0.9, 0xE9DFD0, 1.15);
+
+  const stage = new THREE.Mesh(new THREE.CylinderGeometry(2.65, 2.8, 0.22, 64), matte(C.areia, 0.88));
+  stage.position.y = -0.11;
+  stage.receiveShadow = true;
+  scene.add(stage);
+
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.72, 0.035, 14, 64), matte(C.terracota, 0.6));
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 0.02;
+  scene.add(ring);
+
+  const p1 = createCharacter(C.offwhite, C.terracota, 1.0);
+  p1.root.position.set(-1.02, 0.16, 0);
+  p1.root.rotation.y = Math.PI / 2 - 0.15;
+  setSittingPose(p1, false);
+  scene.add(p1.root);
+
+  const p2 = createCharacter(C.salvia, C.offwhite, 0.80);
+  p2.root.position.set(1.02, 0.16, 0);
+  p2.root.rotation.y = -Math.PI / 2 + 0.15;
+  setSittingPose(p2, false);
+  scene.add(p2.root);
+
+  const dialogOrbs = [0, 1, 2, 3].map(i => {
+    const col = i % 2 === 0 ? C.terracota : C.salvia;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 20), matte(col, 0.45, { emissive: col, emissiveIntensity: 0.25 }));
+    m.castShadow = true;
+    scene.add(m);
+    return m;
+  });
+
+  return {
+    scene, cam,
+    update(lt) {
+      const orbit = Math.sin(lt * 0.32) * 0.42;
+      cam.position.set(Math.sin(orbit) * 9.5, 2.75, Math.cos(orbit) * 9.5);
+      cam.lookAt(0, 1.48, 0);
+
+      const turn = Math.sin(lt * 1.4);
+      const talk1 = Math.max(0, turn);
+      const talk2 = Math.max(0, -turn);
+
+      p1.headPivot.rotation.x = Math.sin(lt * 3.1) * 0.08 * talk1;
+      p1.rightArm.shoulder.rotation.x = -0.38 - talk1 * 0.72;
+      p1.rightArm.elbow.rotation.x = -0.48 - talk1 * 0.48;
+      p1.leftArm.shoulder.rotation.x = -0.25 - talk1 * 0.32;
+      p1.torsoPivot.scale.y = 1 + Math.sin(lt * 2.0) * 0.015;
+
+      p2.headPivot.rotation.x = Math.sin(lt * 2.9) * 0.08 * talk2;
+      p2.leftArm.shoulder.rotation.x = -0.38 - talk2 * 0.72;
+      p2.leftArm.elbow.rotation.x = -0.48 - talk2 * 0.48;
+      p2.rightArm.shoulder.rotation.x = -0.25 - talk2 * 0.32;
+      p2.root.position.y = 0.16 + Math.sin(lt * 1.8) * 0.035;
+
+      dialogOrbs.forEach((orb, i) => {
+        const dir = i % 2 === 0 ? 1 : -1;
+        const prog = ((lt * 0.42 + i * 0.25) % 1);
+        const x = dir === 1 ? -0.65 + prog * 1.3 : 0.65 - prog * 1.3;
+        const y = 2.10 + Math.sin(prog * Math.PI) * 0.72;
+        const s = Math.sin(prog * Math.PI);
+        orb.position.set(x, y, Math.sin(prog * Math.PI * 2 + i) * 0.15);
+        orb.scale.setScalar(Math.max(0.01, s));
+      });
+    }
+  };
+})();
+
+// =========================================================================
+// CENA 4 (25.24s - 40.62s) — SIMULAÇÃO MENTAL & ORGANIZAÇÃO EMOCIONAL
+// =========================================================================
+const s4 = (() => {
+  const { scene, cam } = makeBaseScene(C.offwhite, 0xFFF7EB, 1.75, 0xD2DDD4, 0.9, 0xF5DEC4, 0.9);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), matte(C.areia, 0.92));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const rug = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 2.5, 0.04, 56), matte(C.salvia, 0.94));
+  rug.position.y = 0.02;
+  rug.receiveShadow = true;
+  scene.add(rug);
+
+  const desk = softBox(2.8, 0.16, 1.25, C.offwhite, 0.86);
+  desk.position.set(0, 1.15, 0.25);
+  scene.add(desk);
+  [-1.08, 1.08].forEach(lx => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.15, 20), matte(C.madeiraSuave, 0.88));
+    leg.position.set(lx, 0.57, 0.25);
+    leg.castShadow = true;
+    scene.add(leg);
+  });
+
+  const ch = createCharacter(C.offwhite, C.terracota);
+  ch.root.position.set(0, 0.20, -0.72);
+  setSittingPose(ch, false);
+  scene.add(ch.root);
+
+  // 5 peças geométricas arredondadas formando arco ACIMA da cabeça (nunca cobrem o rosto!)
+  const pieces = [
+    { col: C.terracota, chaos: [-1.15, 3.05, 0.35], calm: [-1.05, 2.82, 0.05] },
+    { col: C.azul,      chaos: [1.10,  3.55, 0.15], calm: [-0.52, 3.12, 0.05] },
+    { col: C.salvia,    chaos: [-0.65, 3.85, -0.1], calm: [0.00,  3.26, 0.05] },
+    { col: C.areia,     chaos: [0.85,  2.75, 0.45], calm: [0.52,  3.12, 0.05] },
+    { col: C.terracota, chaos: [0.15,  4.05, 0.10], calm: [1.05,  2.82, 0.05] }
+  ].map((p, idx) => {
+    const geo = idx % 2 === 0 ? new THREE.SphereGeometry(0.18, 28, 24) : new THREE.CapsuleGeometry(0.135, 0.16, 12, 20);
+    const mesh = new THREE.Mesh(geo, matte(p.col, 0.72));
+    mesh.castShadow = true;
+    scene.add(mesh);
+    return Object.assign(p, { mesh, idx });
+  });
+
+  return {
+    scene, cam,
+    update(lt) {
+      const rawAlign = Math.min(1, Math.max(0, (lt - 5.2) / 5.5));
+      const align = rawAlign * rawAlign * (3 - 2 * rawAlign);
+
+      cam.position.set(Math.sin(lt * 0.25) * 0.55, 2.75 + align * 0.10, 8.8 - align * 0.55);
+      cam.lookAt(0, 2.05, 0);
+
+      pieces.forEach(p => {
+        const cx = p.chaos[0] + Math.sin(lt * 1.4 + p.idx * 1.3) * 0.22;
+        const cy = p.chaos[1] + Math.cos(lt * 1.7 + p.idx) * 0.20;
+        const cz = p.chaos[2] + Math.sin(lt * 1.1 + p.idx) * 0.15;
+
+        const fx = p.calm[0];
+        const fy = p.calm[1] + Math.sin(lt * 1.6 + p.idx * 0.6) * 0.05;
+        const fz = p.calm[2];
+
+        p.mesh.position.set(
+          cx + (fx - cx) * align,
+          cy + (fy - cy) * align,
+          cz + (fz - cz) * align
+        );
+        p.mesh.rotation.y = lt * (0.9 - align * 0.5) + p.idx;
+        p.mesh.rotation.z = (1 - align) * Math.sin(lt + p.idx) * 0.55;
+      });
+
+      ch.torsoPivot.rotation.x = 0.12 * (1 - align);
+      ch.headPivot.rotation.x = 0.10 * (1 - align) - 0.10 * align; // olha sutilmente para cima vendo a mente se organizar
+      ch.headPivot.rotation.y = Math.sin(lt * 0.8) * 0.12;
+      ch.rightArm.shoulder.rotation.x = -0.58 - 0.22 * (1 - align);
+      ch.rightArm.elbow.rotation.x = -0.52;
+      ch.leftArm.shoulder.rotation.x = -0.58 - 0.22 * (1 - align);
+      ch.leftArm.elbow.rotation.x = -0.52;
+    }
+  };
+})();
+
+// =========================================================================
+// CENA 5 (40.62s - 47.60s) — SALA ACOLHEDORA (CONCLUSÃO & ASSINATURA)
+// =========================================================================
+const s5 = (() => {
+  const { scene, cam } = makeBaseScene(C.areia, 0xFFF3E0, 1.8, 0xD8E2D8, 0.9, 0xFFE3C4, 1.0);
+
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), matte(0xDFD2C0, 0.92));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(20, 15), matte(C.offwhite, 0.95));
+  wall.position.set(0, 5.5, -2.6);
+  wall.receiveShadow = true;
+  scene.add(wall);
+
+  const seat = softBox(1.85, 0.65, 1.55, C.salvia, 0.9);
+  seat.position.set(0, 0.42, -0.2);
+  scene.add(seat);
+  const back = softBox(1.85, 1.35, 0.42, C.salvia, 0.9);
+  back.position.set(0, 1.18, -0.82);
+  scene.add(back);
+  [-0.95, 0.95].forEach(ax => {
+    const arm = softBox(0.32, 0.72, 1.45, C.salvia, 0.9);
+    arm.position.set(ax, 0.78, -0.2);
+    scene.add(arm);
+  });
+
+  const cushion = softBox(0.55, 0.52, 0.22, C.terracota, 0.92);
+  cushion.position.set(-0.55, 0.98, -0.52);
+  cushion.rotation.z = 0.14;
+  scene.add(cushion);
+
+  const sideTable = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.08, 36), matte(C.azul, 0.8));
+  sideTable.position.set(1.48, 0.92, 0.10);
+  sideTable.castShadow = true;
+  scene.add(sideTable);
+  const tableStem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.16, 0.92, 24), matte(C.azul, 0.82));
+  tableStem.position.set(1.48, 0.46, 0.10);
+  tableStem.castShadow = true;
+  scene.add(tableStem);
+
+  const ch = createCharacter(C.offwhite, C.terracota);
+  ch.root.position.set(0.05, 0.36, 0.12);
+  setSittingPose(ch, true);
+  scene.add(ch.root);
+
+  return {
+    scene, cam,
+    update(lt) {
+      const p = Math.min(1, lt / 6.98);
+      cam.position.set(0, 2.28 + p * 0.16, 7.2 + p * 1.1);
+      cam.lookAt(0.08, 1.55, -0.1);
+
+      const breath = Math.sin(lt * 1.35);
+      ch.torsoPivot.scale.y = 1 + breath * 0.024;
+      ch.headPivot.rotation.y = (1 - Math.min(1, lt / 2.2)) * -0.25;
+      ch.headPivot.rotation.z = Math.sin(lt * 0.8) * 0.04;
+      ch.headPivot.rotation.x = -0.02 + breath * 0.02;
+
+      ch.leftArm.shoulder.rotation.x = -0.45;
+      ch.leftArm.shoulder.rotation.z = -0.20;
+      ch.leftArm.elbow.rotation.x = -0.45;
+
+      ch.rightArm.shoulder.rotation.x = -0.45;
+      ch.rightArm.shoulder.rotation.z = 0.20;
+      ch.rightArm.elbow.rotation.x = -0.45;
+    }
+  };
+})();
+
+const SCENES = [
+  { start: 0.00,  end: 4.77,  obj: s1 },
+  { start: 4.77,  end: 13.18, obj: s2 },
+  { start: 13.18, end: 25.24, obj: s3 },
+  { start: 25.24, end: 40.62, obj: s4 },
+  { start: 40.62, end: 47.60, obj: s5 }
+];
+
+window.renderFrame = function(t) {
+  const ct = Math.max(0, Math.min(TOTAL_DUR, t));
+  let active = SCENES[SCENES.length - 1];
+  for (const sc of SCENES) {
+    if (ct >= sc.start && ct < sc.end) { active = sc; break; }
+  }
+  active.obj.update(ct - active.start);
+  renderer.render(active.obj.scene, active.obj.cam);
+};
+
+let playing = false, currentT = 0, lastTs = null;
+const scrubber = document.getElementById("scrubber");
+const timeTxt = document.getElementById("timeTxt");
+
+function updateHud(t) {
+  if (isRenderMode) return;
+  scrubber.value = t.toFixed(2);
+  const f = v => `00:${String(Math.floor(v)).padStart(2, "0")}`;
+  timeTxt.textContent = `${f(t)} / 00:47`;
+}
+
+function tick(ts) {
+  if (!playing) return;
+  if (lastTs === null) lastTs = ts;
+  currentT += (ts - lastTs) / 1000;
+  lastTs = ts;
+  if (currentT >= TOTAL_DUR) {
+    currentT = TOTAL_DUR;
+    playing = false;
+    document.getElementById("btnPlay").textContent = "▶ Reproduzir";
+  }
+  window.renderFrame(currentT);
+  updateHud(currentT);
+  if (playing) requestAnimationFrame(tick);
+}
+
+function togglePlay() {
+  if (currentT >= TOTAL_DUR) currentT = 0;
+  playing = !playing;
+  document.getElementById("btnPlay").textContent = playing ? "⏸ Pausar" : "▶ Reproduzir";
+  if (playing) { lastTs = null; requestAnimationFrame(tick); }
+}
+
+function seekTo(v) {
+  currentT = parseFloat(v);
+  window.renderFrame(currentT);
+  updateHud(currentT);
+}
+
+window.renderFrame(0);
+</script>
+</body>
+</html>
