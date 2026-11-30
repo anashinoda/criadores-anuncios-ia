@@ -1,0 +1,16 @@
+{
+  "titulo": "Teste Opção C — Guache Cinematográfico (5,6s)",
+  "duracao_s": 5.6,
+  "audio": "projetos/entre-pensamentos/teste-opcao-c-5s/voz_masculina_5s.mp3",
+  "palavras_json": "projetos/entre-pensamentos/teste-opcao-c-5s/palavras.json",
+  "legenda_y": 1655,
+  "cenas": [
+    {
+      "imagem": "projetos/entre-pensamentos/teste-opcao-c-5s/cena_01.jpg",
+      "start": 0.0,
+      "end": 5.6,
+      "motion": "zoom_in",
+      "steam": [525, 760]
+    }
+  ]
+}

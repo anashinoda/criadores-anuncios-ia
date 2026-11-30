@@ -15,17 +15,17 @@
     "off_white": "#F7F4EF"
   },
   "estilo_visual": {
-    "status": "teste_5s_aprovacao",
-    "estilo_proposto": "Editorial Psicologia 2.5D (Ilustração Orgânica + Paper Cutout + Luz Volumétrica — estilo The School of Life / TED-Ed moderno)",
+    "estilo_aprovado": "Opção C — Guache Cinematográfico Acolhedor (Ilustração pictórica fosca + movimento de câmera Ken Burns + partículas de luz + vapor sutil)",
+    "motor": "engine/render_guache_short.py",
     "legendas_obrigatorias": true,
-    "legendas_estilo": "Palavra por palavra dinâmica em blocos de 2-4 palavras, destaque na palavra ativa em Terracota #C77C61 / Off-white #F7F4EF na safe zone inferior"
+    "legendas_estilo": "Palavra por palavra em Montserrat ExtraBold sobre cartão editorial Off-white (#F7F4EF), texto Azul Profundo (#26384B) e destaque da palavra ativa em Terracota (#C77C61)"
   },
   "narracao": {
     "genero": "masculina",
     "voz_edge_tts": "pt-BR-AntonioNeural",
-    "velocidade": "+6%",
-    "tom": "+1Hz",
-    "estilo": "Masculina com entonação viva, pausas expressivas, curiosa e próxima — nunca monótona ou robótica"
+    "velocidade": "+2%",
+    "tom": "-1Hz",
+    "estilo": "Masculina acolhedora, com entonação viva, pausas expressivas e tom curioso/reflexivo"
   },
   "linhas_editoriais": [
     "Você já fez isso?",
@@ -34,7 +34,7 @@
     "Pequenos hábitos"
   ],
   "diretrizes_editoriais": [
-    "Todos os vídeos devem ter legendas sincronizadas embutidas",
+    "Todos os vídeos devem ter legendas sincronizadas palavra por palavra",
     "Duração mínima obrigatória de 1:05 (65 a 75 segundos)",
     "Voz masculina com entonação natural e pausas expressivas",
     "Usar apenas conceitos psicológicos e pesquisas científicas confiáveis",
