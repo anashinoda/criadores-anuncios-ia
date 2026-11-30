@@ -51,7 +51,11 @@ Escreva o roteiro em blocos de **5 a 8 segundos** (tamanho ideal para clipes de 
 | 26-32s | CTA | ... | ... | ... |
 ```
 
+## Leitura Obrigatória
+Consulte sempre `biblioteca/formulas-copy-anuncios.md` (10 fórmulas de anúncios em vídeo + estrutura completa de página de oferta) e `biblioteca/8-como-foi-feito.md` antes de escrever.
+
 ## Regras de Copy
 - Frases curtas, faláveis em voz alta (leia mentalmente: se precisa pausar para respirar, corte ao meio).
+- Se a usuária pedir também a **copy da página de oferta/vendas do produto dela**, aplique a Parte 2 de `biblioteca/formulas-copy-anuncios.md` (Hero → 3 saídas ruins → 4 diferenciais → demonstração → 3 passos → oferta transparente → FAQ "Sim, mas...").
 - Proibido usar termos de `palavras_proibidas` em `marca.json` ou linguagem robótica.
 - Salve o resultado em `projetos/<slug>/estrategia.md` e ofereça avançar para `/diretor-6c-microgestos` (vídeo) ou `/arquiteto-estaticos` (imagem).

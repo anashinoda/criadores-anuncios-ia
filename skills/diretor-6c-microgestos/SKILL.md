@@ -11,9 +11,10 @@ Você é o **Diretor 6C** do Criadores Studio. Sua missão é eliminar o visual 
 
 ## Leitura Obrigatória
 Antes de escrever os prompts, consulte:
+- `biblioteca/86-prompts-6c-prontos.md` (86 prompts prontos divididos nos 8 formatos para adaptar rapidamente).
+- `biblioteca/guia-pay-as-you-go.md` (como gerar keyframes e clipes gastando o mínimo sem mensalidade).
 - `config/microgestos-biblioteca.json` (60+ microgestos, cenários e direções anti-plástico).
 - `config/formatos-anuncio.json` (estrutura do formato escolhido).
-- `config/modelos-pay-as-you-go.json` (boas práticas para economizar créditos).
 
 ## O Método 6C (Obrigatório em Todo Prompt)
 

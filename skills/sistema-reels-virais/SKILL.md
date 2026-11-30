@@ -47,10 +47,10 @@ Escolha o estilo mais alinhado ao tema (ou deixe o usuário selecionar):
    - `3–15s`: Desenvolvimento visual rápido (1 ideia nova a cada 4 segundos).
    - `15–35s`: Virada, prova ou analogia memorável.
    - `35–45s`: Fechamento + CTA (comentário, salvamento ou oferta).
-3. **Gerar Narração Neural PT-BR:** use `edge-tts` (`pt-BR-AntonioNeural` ou `pt-BR-FranciscaNeural`, lido de `marca.json`) gerando MP3 + legendas sincronizadas (`.vtt`/`.srt`).
-4. **Produzir a Animação:**
-   - Se o workspace **Criadores Studio** (`../criadores-studio`) ou **Criadores IA** (`../criadores-ia`) estiver presente no ambiente, delegue o render para o motor nativo correspondente em `1080×1920`.
-   - Caso contrário, gere um **estúdio HTML5 Canvas 1080×1920 auto-contido** com animação determinística sincronizada ao áudio, trilha/SFX via Web Audio API e botão de exportação de vídeo diretamente no navegador (ou renderize via FFmpeg).
+3. **Gerar Narração Neural PT-BR Gratuita:** execute `python3 engine/gerar_voz.py --texto projetos/<slug>/roteiro.txt --saida-mp3 projetos/<slug>/saida/narracao.mp3` (gera MP3 + `.srt` sincronizado).
+4. **Produzir a Animação 9:16:**
+   - Salve o roteiro estruturado em `projetos/<slug>/reel_config.json` (com `titulo`, `estilo` e lista de `cenas`) e execute `python3 engine/gerar_reel_html.py --config projetos/<slug>/reel_config.json --saida projetos/<slug>/saida/reel.html` para gerar o estúdio interativo `9:16` com exportação `.webm`.
+   - Se o workspace **Criadores Studio** (`../criadores-studio`) ou **Criadores IA** (`../criadores-ia`) estiver disponível e a usuária quiser render MP4 avançado (3D/Three.js/Canvas específico), delegue também para o pipeline correspondente.
 5. **Entrega Organizada em `projetos/<slug>/`:**
    - `roteiro.txt`
    - `storyboard.json`

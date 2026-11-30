@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criadores Studio — Painel Pessoal de Criação de Anúncios & Vídeos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080B14; --surface: #0F1525; --surface-2: #161F36;
+      --border: rgba(255,255,255,.09); --primary: #6C5CE7;
+      --accent: #00F5D4; --text: #F8FAFC; --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; line-height: 1.55; padding: 24px 18px 60px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #051118; font-family: Montserrat, sans-serif; font-weight: 900; display: grid; place-items: center; }
+    h1 { font-family: Montserrat, sans-serif; font-size: 20px; }
+    .sub { font-size: 13px; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    label { display: block; font-size: 12.5px; font-weight: 700; color: #CBD5E1; margin-bottom: 6px; margin-top: 12px; }
+    label:first-child { margin-top: 0; }
+    input, select, textarea { width: 100%; background: #070A12; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: inherit; font-size: 14px; }
+    textarea { min-height: 82px; resize: vertical; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 16px; border-radius: 10px; border: none; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+    .btn-accent { background: var(--accent); color: #051118; }
+    .btn-ghost { background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border); }
+    .output-box { background: #060911; border: 1px solid rgba(0,245,212,.3); border-radius: 14px; padding: 16px; font-family: monospace; font-size: 13px; white-space: pre-wrap; color: #E2E8F0; min-height: 290px; }
+    .prompt-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .prompt-cat { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+    .prompt-code { background: #060911; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-family: monospace; font-size: 12px; color: #CBD5E1; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .pill { background: var(--surface); border: 1px solid var(--border); color: var(--muted); padding: 7px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .pill.active { background: rgba(0,245,212,.14); border-color: var(--accent); color: var(--accent); }
+    .vars-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .cmd-box { background: #060911; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: monospace; font-size: 12.5px; color: var(--accent); margin: 12px 0; overflow-x: auto; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: #051118; font-weight: 800; padding: 10px 16px; border-radius: 10px; display: none; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+    @media(max-width: 860px) { .grid-2, .grid-3, .vars-bar { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="badge">CS</div>
+      <div>
+        <h1>Criadores Studio — Meu Estúdio Pessoal de Anúncios &amp; Vídeos</h1>
+        <div class="sub">Painel de produção pessoal: briefing de anúncios, prompts 6C anti-plástico e os 3 sistemas de IA</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('brief', this)">1. Gerador de Anúncio + Copy</button>
+      <button class="tab-btn" onclick="showTab('prompts', this)">2. Prompts 6C &amp; Microgestos</button>
+      <button class="tab-btn" onclick="showTab('sistemas', this)">3. Os 3 Sistemas (Comandos)</button>
+    </div>
+  </header>
+
+  <!-- TAB 1: GERADOR DE BRIEFING / COPY -->
+  <section id="tab-brief" class="panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2 style="font-size:17px;margin-bottom:8px;">Preencha o que você quer criar agora</h2>
+        <label>O que você vai divulgar (produto, serviço, perfil ou oferta)</label>
+        <input id="fProd" placeholder="Ex.: Mentoria de finanças para autônomos / Sérum facial / Meu app" oninput="buildBrief()" />
+
+        <label>Público-alvo</label>
+        <input id="fPub" placeholder="Ex.: Mulheres 30+ sem tempo / Donos de loja online" oninput="buildBrief()" />
+
+        <label>Principal dor ou frustração do público</label>
+        <input id="fDor" placeholder="Ex.: Gasta horas tentando gravar e não consegue constância" oninput="buildBrief()" />
+
+        <label>Formato do anúncio (8 formatos oficiais)</label>
+        <select id="fFmt" onchange="buildBrief()">
+          <option value="01 UGC Realista (Avatar falando pra câmera)">01 · UGC Realista (Avatar estilo celular)</option>
+          <option value="02 Seu Clone Digital">02 · Seu Clone Digital (suas fotos + cenários)</option>
+          <option value="03 Voz em Off + Cenas de Demonstração">03 · Voz em Off + Cenas</option>
+          <option value="04 Anúncio Animado (20+ estilos)">04 · Anúncio Animado</option>
+          <option value="05 Formato Podcast">05 · Formato Podcast (autoridade)</option>
+          <option value="06 DualCast (2 personagens quebrando objeções)">06 · DualCast (2 personagens)</option>
+          <option value="07 Trend Adaptada">07 · Trend / Referência Adaptada</option>
+          <option value="08 Estáticos & Carrosséis (4:5)">08 · Estáticos &amp; Carrosséis</option>
+        </select>
+
+        <label>Fórmula de Copy</label>
+        <select id="fForm" onchange="buildBrief()">
+          <option value="Fórmula 01 · Inimigo Comum / Contra-Alternativa Cara">Fórmula 01 · Inimigo Comum / Contra-Alternativa Cara</option>
+          <option value="Fórmula 02 · As 3 Saídas Ruins vs. A 4ª Saída">Fórmula 02 · As 3 Saídas Ruins vs. A 4ª Saída</option>
+          <option value="Fórmula 03 · Antes vs. Depois Visual">Fórmula 03 · Antes vs. Depois Visual</option>
+          <option value="Fórmula 04 · O Erro Silencioso">Fórmula 04 · O Erro Silencioso</option>
+          <option value="Fórmula 05 · O Desafio do Cético (DualCast)">Fórmula 05 · O Desafio do Cético (DualCast)</option>
+          <option value="Fórmula 06 · Demonstração em 4 Cenas">Fórmula 06 · Demonstração em 4 Cenas</option>
+          <option value="Fórmula 07 · Meta-Gancho ('Eu não gravei isso')">Fórmula 07 · Meta-Gancho ("Eu não gravei isso")</option>
+          <option value="Fórmula 08 · Corte de Podcast de Autoridade">Fórmula 08 · Corte de Podcast de Autoridade</option>
+          <option value="Fórmula 09 · Comparação de Custo / Tempo">Fórmula 09 · Comparação de Custo / Tempo</option>
+          <option value="Fórmula 10 · Explicativo de Site em 35s">Fórmula 10 · Explicativo de Site em 35s</option>
+        </select>
+
+        <label>Diferencial / Oferta / CTA desejado</label>
+        <textarea id="fDif" placeholder="Ex.: Resultado visível em 15 dias, sem mensalidade, link na bio / chamar no WhatsApp" oninput="buildBrief()"></textarea>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="font-size:17px;">Comando pronto para colar no Claude / Codex / Cursor</h2>
+          <button class="btn btn-accent" onclick="copyText(document.getElementById('briefOut').textContent)">Copiar comando</button>
+        </div>
+        <div class="output-box" id="briefOut"></div>
+        <div class="sub">Dica: cole esse comando direto no chat do seu repositório <code>criadores-anuncios-ia</code>. A IA executará automaticamente <code>/estrategista-anuncios</code> + <code>/diretor-6c-microgestos</code> e salvará tudo em <code>projetos/</code>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PROMPTS 6C -->
+  <section id="tab-prompts" class="panel">
+    <div class="vars-bar">
+      <div>
+        <label style="margin-top:0;">Substituir [PERSONAGEM]</label>
+        <input id="vChar" value="Brazilian woman in her early 30s" oninput="renderPrompts()" />
+      </div>
+      <div>
+        <label style="margin-top:0;">Substituir [PRODUTO]</label>
+        <input id="vProd" value="minimalist skincare serum bottle" oninput="renderPrompts()" />
+      </div>
+      <div>
+        <label style="margin-top:0;">Substituir [FALA]</label>
+        <input id="vFala" value="Olha o que mudou quando eu parei de fazer do jeito antigo..." oninput="renderPrompts()" />
+      </div>
+    </div>
+
+    <div class="filter-bar" id="catBar"></div>
+    <div class="grid-3" id="promptGrid"></div>
+    <p class="sub" style="margin-top:16px;">A lista completa com todos os **86 prompts** está salva em <code>biblioteca/86-prompts-6c-prontos.md</code>.</p>
+  </section>
+
+  <!-- TAB 3: OS 3 SISTEMAS -->
+  <section id="tab-sistemas" class="panel">
+    <div class="grid-3">
+      <div class="card">
+        <div class="prompt-cat">Sistema 01 · Montagem com IA</div>
+        <h3 style="margin:8px 0;">Vídeo Bruto → Anúncio Montado</h3>
+        <p class="sub">Corta silêncios, alterna zoom 1.0x/1.08x, aplica legendas na paleta de <code>marca.json</code> e normaliza áudio em -14 LUFS.</p>
+        <div class="cmd-box">python3 engine/montar_anuncio.py \
+  --entrada bruto.mp4 \
+  --saida projetos/meu-ad/saida/final.mp4 \
+  --formato 9:16 --cortar-silencios --zoom-dinamico</div>
+        <button class="btn btn-ghost" style="width:100%;" onclick="copyText('/sistema-montagem-ia Monta meu vídeo bruto como anúncio 9:16 com cortes de silêncio, zoom dinâmico e legendas da minha marca.')">Copiar comando para IA</button>
+      </div>
+
+      <div class="card">
+        <div class="prompt-cat">Sistema 02 · Reels Virais do Zero</div>
+        <h3 style="margin:8px 0;">1 Frase → Reel Animado 9:16</h3>
+        <p class="sub">Cria roteiro de alta retenção, voz neural PT-BR gratuita (`edge-tts`) e animação em 20+ estilos visuais.</p>
+        <div class="cmd-box">python3 engine/gerar_voz.py --texto roteiro.txt --saida-mp3 narracao.mp3
+python3 engine/gerar_reel_html.py --config reel_config.json --saida reel.html</div>
+        <button class="btn btn-ghost" style="width:100%;" onclick="copyText('/sistema-reels-virais Cria um reel animado sobre [MINHA IDEIA] no estilo [kinetic / dossie / palito / paper] com roteiro, narração PT-BR e player exportável.')">Copiar comando para IA</button>
+      </div>
+
+      <div class="card">
+        <div class="prompt-cat">Sistema 03 · Site → Vídeo 16:9 + 9:16</div>
+        <h3 style="margin:8px 0;">URL → Vídeo Explicativo</h3>
+        <p class="sub">Analisa qualquer site automaticamente, escreve 5 cenas (30–40s) e gera player animado na horizontal e na vertical.</p>
+        <div class="cmd-box">python3 engine/analisar_site.py --url https://seusite.com --saida briefing.json
+python3 engine/gerar_explicativo_html.py --briefing briefing.json --saida explicativo.html</div>
+        <button class="btn btn-ghost" style="width:100%;" onclick="copyText('/sistema-site-para-video Analisa o site [COLE A URL AQUI] e cria um vídeo explicativo animado pronto em 16:9 e 9:16.')">Copiar comando para IA</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast">Copiado!</div>
+
+<script>
+const PROMPTS = [
+  { cat: "UGC", title: "01 · Selfie no carro (luz difusa)", txt: 'Handheld smartphone video, 26mm lens, [PERSONAGEM] sitting in the driver seat of a parked car, soft overcast daylight through windshield, natural skin texture with visible pores, slight organic camera shake, talking naturally to camera: "[FALA]".' },
+  { cat: "UGC", title: "02 · Cozinha de manhã com café", txt: 'Vertical 9:16 iPhone footage, [PERSONAGEM] leaning on modern kitchen counter holding ceramic mug, soft morning window light from left, taking small sip then gesturing casually with free hand, speaking naturally: "[FALA]".' },
+  { cat: "UGC", title: "06 · Ajeitando óculos (gancho cético)", txt: 'Close-up smartphone video at eye level, [PERSONAGEM] wearing thin glasses, pushes glasses up with index finger while squinting slightly in playful skepticism, soft indoor daylight: "[FALA]".' },
+  { cat: "Produto", title: "17 · Keyframe segurando produto", txt: 'Candid smartphone photograph, 9:16, [PERSONAGEM] in bright kitchen holding [PRODUTO] casually at chest level with natural finger grip, label fully visible and sharp, natural window side light, slight film grain.' },
+  { cat: "Produto", title: "18 · Unboxing rápido na bancada", txt: 'Vertical handheld iPhone video, [PERSONAGEM] opening cardboard box on wooden table, lifting out [PRODUTO], glancing down with genuine curiosity before looking at camera: "[FALA]".' },
+  { cat: "Produto", title: "20 · Aproximando produto da lente", txt: 'Vertical phone clip, [PERSONAGEM] brings [PRODUTO] closer to phone camera for 1.5 seconds showing detail, then pulls back to chest height and smiles naturally: "[FALA]".' },
+  { cat: "Clone", title: "33 · Keyframe Clone Home Office", txt: 'Photorealistic vertical portrait matching reference person identity faithfully, natural skin texture, sitting at warm modern desk with laptop and plant softly blurred, window light from left, 28mm smartphone aesthetic.' },
+  { cat: "Clone", title: "39 · Vídeo Clone falando natural", txt: 'Using starting keyframe of reference person, animate smooth natural speech with realistic lip sync, irregular blinking, subtle shoulder movement and open-hand explaining gestures, slight handheld motion, speaking in Portuguese: "[FALA]".' },
+  { cat: "Podcast", title: "55 · Estúdio escuro moderno", txt: 'Vertical 9:16 cinematic podcast frame, [PERSONAGEM] seated at wooden table with matte black broadcast mic in lower frame, dark acoustic wall with soft warm amber and violet rim light, looking 15 degrees off-camera.' },
+  { cat: "DualCast", title: "65 · Dois personagens na cozinha", txt: 'Vertical 9:16 candid shot of two friends standing at kitchen counter, Person A on left looking doubtful while Person B on right demonstrates [PRODUTO] naturally, soft window light, handheld feel.' },
+  { cat: "Voz em Off", title: "48 · Mãos usando produto em POV", txt: 'First-person POV vertical smartphone shot of hands effortlessly using [PRODUTO] on clean sunlit table, smooth natural motion, bright authentic colors.' },
+  { cat: "Estáticos", title: "77 · Hero produto + 40% topo limpo (4:5)", txt: 'Editorial minimalist product photography, 4:5 vertical, [PRODUTO] placed in lower half on warm textured stone plinth, soft diagonal natural sunlight shadows, clean uncluttered upper 40% backdrop for bold headline typography, zero text in image.' }
+];
+
+let activeCat = "Todos";
+
+function showTab(id, btn) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function copyText(txt) {
+  navigator.clipboard.writeText(txt).then(() => {
+    const t = document.getElementById("toast");
+    t.style.display = "block";
+    setTimeout(() => t.style.display = "none", 1800);
+  });
+}
+
+function buildBrief() {
+  const prod = document.getElementById("fProd").value || "[MEU PRODUTO / SERVIÇO]";
+  const pub = document.getElementById("fPub").value || "[MEU PÚBLICO-ALVO]";
+  const dor = document.getElementById("fDor").value || "[PRINCIPAL DOR]";
+  const fmt = document.getElementById("fFmt").value;
+  const form = document.getElementById("fForm").value;
+  const dif = document.getElementById("fDif").value || "[MEU DIFERENCIAL E CTA]";
+
+  const cmd = `/anuncios-studio
+
+Quero criar um anúncio completo para meu próprio uso:
+- Produto/Oferta: ${prod}
+- Público-alvo: ${pub}
+- Dor principal: ${dor}
+- Formato escolhido: ${fmt}
+- Fórmula de copy: ${form}
+- Diferencial / CTA: ${dif}
+
+Execute em sequência:
+1) /estrategista-anuncios → 3 ângulos + 3 ganchos de 3s + roteiro cronometrado (blocos de 5-8s).
+2) /diretor-6c-microgestos (ou /arquiteto-estaticos) → prompts prontos de keyframe e vídeo com microgestos naturais (anti-plástico).
+3) Salve tudo organizado em projetos/.`;
+  document.getElementById("briefOut").textContent = cmd;
+}
+
+function renderPrompts() {
+  const cats = ["Todos", ...new Set(PROMPTS.map(p => p.cat))];
+  document.getElementById("catBar").innerHTML = cats.map(c =>
+    `<button class="pill ${c === activeCat ? 'active' : ''}" onclick="activeCat='${c}';renderPrompts()">${c}</button>`
+  ).join("");
+
+  const vChar = document.getElementById("vChar").value;
+  const vProd = document.getElementById("vProd").value;
+  const vFala = document.getElementById("vFala").value;
+
+  const list = activeCat === "Todos" ? PROMPTS : PROMPTS.filter(p => p.cat === activeCat);
+  document.getElementById("promptGrid").innerHTML = list.map(p => {
+    const finalTxt = p.txt.replaceAll("[PERSONAGEM]", vChar).replaceAll("[PRODUTO]", vProd).replaceAll("[FALA]", vFala);
+    const esc = finalTxt.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    return `<div class="prompt-item">
+      <div>
+        <div class="prompt-cat">${p.cat}</div>
+        <h3 style="font-size:15px;margin:4px 0 10px;">${p.title}</h3>
+        <div class="prompt-code">${finalTxt}</div>
+      </div>
+      <button class="btn btn-accent" style="padding:8px 12px;font-size:12.5px;" onclick="copyText('${esc}')">Copiar prompt adaptado</button>
+    </div>`;
+  }).join("");
+}
+
+buildBrief();
+renderPrompts();
+</script>
+</body>
+</html>
