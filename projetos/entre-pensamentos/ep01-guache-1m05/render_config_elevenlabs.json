@@ -1,0 +1,53 @@
+{
+  "titulo": "Entre Pensamentos — Ep. 01 (Voz ElevenLabs + Legendas Pontuadas · 1:22)",
+  "duracao_s": 82.6,
+  "audio": "projetos/entre-pensamentos/ep01-guache-1m05/ElevenLabs_2026-11-30T15_50_44_Fabio Oliveira - Deep Portuguese_pvc_s50_sim75_v4.mp3",
+  "palavras_json": "projetos/entre-pensamentos/ep01-guache-1m05/palavras_elevenlabs.json",
+  "legenda_y": 1690,
+  "cenas": [
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_01.jpg",
+      "start": 0.00,
+      "end": 6.65,
+      "motion": "zoom_in",
+      "steam": [700, 990]
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_02.jpg",
+      "start": 6.65,
+      "end": 24.75,
+      "motion": "pan_right"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_03.jpg",
+      "start": 24.75,
+      "end": 48.10,
+      "motion": "zoom_in"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_04.jpg",
+      "start": 48.10,
+      "end": 61.55,
+      "motion": "pan_left"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_05.jpg",
+      "start": 61.55,
+      "end": 69.10,
+      "motion": "zoom_out"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_06.jpg",
+      "start": 69.10,
+      "end": 75.20,
+      "motion": "zoom_in"
+    },
+    {
+      "imagem": "projetos/entre-pensamentos/ep01-guache-1m05/cenas/cena_07.jpg",
+      "start": 75.20,
+      "end": 82.60,
+      "motion": "zoom_out",
+      "steam": [435, 980]
+    }
+  ]
+}

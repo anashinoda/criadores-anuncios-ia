@@ -1,0 +1,927 @@
+[
+  {
+    "text": "Você",
+    "start": 0.0,
+    "end": 0.3
+  },
+  {
+    "text": "já",
+    "start": 0.3,
+    "end": 0.56
+  },
+  {
+    "text": "se",
+    "start": 0.56,
+    "end": 0.72
+  },
+  {
+    "text": "pegou...",
+    "start": 0.72,
+    "end": 1.18
+  },
+  {
+    "text": "ensaiando",
+    "start": 1.66,
+    "end": 2.22
+  },
+  {
+    "text": "uma",
+    "start": 2.22,
+    "end": 2.42
+  },
+  {
+    "text": "conversa",
+    "start": 2.42,
+    "end": 3.0
+  },
+  {
+    "text": "inteira",
+    "start": 3.0,
+    "end": 3.62
+  },
+  {
+    "text": "na",
+    "start": 3.62,
+    "end": 3.76
+  },
+  {
+    "text": "cabeça,",
+    "start": 3.76,
+    "end": 4.32
+  },
+  {
+    "text": "que",
+    "start": 4.32,
+    "end": 4.7
+  },
+  {
+    "text": "talvez",
+    "start": 4.7,
+    "end": 5.06
+  },
+  {
+    "text": "nunca",
+    "start": 5.06,
+    "end": 5.46
+  },
+  {
+    "text": "aconteça?",
+    "start": 5.46,
+    "end": 6.16
+  },
+  {
+    "text": "Às",
+    "start": 6.72,
+    "end": 7.0
+  },
+  {
+    "text": "vezes",
+    "start": 7.0,
+    "end": 7.22
+  },
+  {
+    "text": "é",
+    "start": 7.22,
+    "end": 7.42
+  },
+  {
+    "text": "no",
+    "start": 7.42,
+    "end": 7.52
+  },
+  {
+    "text": "banho,",
+    "start": 7.52,
+    "end": 8.04
+  },
+  {
+    "text": "lavando",
+    "start": 8.24,
+    "end": 8.52
+  },
+  {
+    "text": "a",
+    "start": 8.52,
+    "end": 8.64
+  },
+  {
+    "text": "louça,",
+    "start": 8.64,
+    "end": 9.12
+  },
+  {
+    "text": "ou",
+    "start": 9.12,
+    "end": 9.64
+  },
+  {
+    "text": "olhando",
+    "start": 9.64,
+    "end": 9.98
+  },
+  {
+    "text": "pela",
+    "start": 9.98,
+    "end": 10.26
+  },
+  {
+    "text": "janela",
+    "start": 10.26,
+    "end": 10.76
+  },
+  {
+    "text": "antes",
+    "start": 10.76,
+    "end": 11.14
+  },
+  {
+    "text": "de",
+    "start": 11.14,
+    "end": 11.34
+  },
+  {
+    "text": "dormir.",
+    "start": 11.34,
+    "end": 11.64
+  },
+  {
+    "text": "Você",
+    "start": 12.32,
+    "end": 12.58
+  },
+  {
+    "text": "imagina",
+    "start": 12.58,
+    "end": 13.12
+  },
+  {
+    "text": "exatamente",
+    "start": 13.12,
+    "end": 13.68
+  },
+  {
+    "text": "o",
+    "start": 13.68,
+    "end": 14.3
+  },
+  {
+    "text": "que",
+    "start": 14.3,
+    "end": 14.36
+  },
+  {
+    "text": "a",
+    "start": 14.36,
+    "end": 14.46
+  },
+  {
+    "text": "outra",
+    "start": 14.46,
+    "end": 14.64
+  },
+  {
+    "text": "pessoa",
+    "start": 14.64,
+    "end": 15.08
+  },
+  {
+    "text": "diria...",
+    "start": 15.08,
+    "end": 15.62
+  },
+  {
+    "text": "escolhe",
+    "start": 16.14,
+    "end": 16.6
+  },
+  {
+    "text": "cada",
+    "start": 16.6,
+    "end": 16.96
+  },
+  {
+    "text": "palavra",
+    "start": 16.96,
+    "end": 17.58
+  },
+  {
+    "text": "com",
+    "start": 17.58,
+    "end": 17.8
+  },
+  {
+    "text": "cuidado...",
+    "start": 17.8,
+    "end": 18.28
+  },
+  {
+    "text": "e",
+    "start": 18.92,
+    "end": 19.1
+  },
+  {
+    "text": "até",
+    "start": 19.1,
+    "end": 19.28
+  },
+  {
+    "text": "cria",
+    "start": 19.28,
+    "end": 19.64
+  },
+  {
+    "text": "a",
+    "start": 19.64,
+    "end": 19.78
+  },
+  {
+    "text": "resposta",
+    "start": 19.78,
+    "end": 20.16
+  },
+  {
+    "text": "perfeita",
+    "start": 20.16,
+    "end": 21.12
+  },
+  {
+    "text": "para",
+    "start": 21.12,
+    "end": 21.54
+  },
+  {
+    "text": "uma",
+    "start": 21.54,
+    "end": 21.68
+  },
+  {
+    "text": "discussão",
+    "start": 21.68,
+    "end": 22.24
+  },
+  {
+    "text": "que",
+    "start": 22.24,
+    "end": 22.42
+  },
+  {
+    "text": "só",
+    "start": 22.42,
+    "end": 22.78
+  },
+  {
+    "text": "existe",
+    "start": 22.78,
+    "end": 23.32
+  },
+  {
+    "text": "na",
+    "start": 23.32,
+    "end": 23.56
+  },
+  {
+    "text": "sua",
+    "start": 23.56,
+    "end": 23.82
+  },
+  {
+    "text": "mente.",
+    "start": 23.82,
+    "end": 24.24
+  },
+  {
+    "text": "Muita",
+    "start": 24.86,
+    "end": 25.16
+  },
+  {
+    "text": "gente",
+    "start": 25.16,
+    "end": 25.44
+  },
+  {
+    "text": "acha",
+    "start": 25.44,
+    "end": 25.72
+  },
+  {
+    "text": "isso",
+    "start": 25.72,
+    "end": 26.0
+  },
+  {
+    "text": "estranho,",
+    "start": 26.0,
+    "end": 26.68
+  },
+  {
+    "text": "ou",
+    "start": 26.92,
+    "end": 27.12
+  },
+  {
+    "text": "pensa",
+    "start": 27.12,
+    "end": 27.38
+  },
+  {
+    "text": "que",
+    "start": 27.38,
+    "end": 27.6
+  },
+  {
+    "text": "está",
+    "start": 27.6,
+    "end": 27.82
+  },
+  {
+    "text": "apenas",
+    "start": 27.82,
+    "end": 28.2
+  },
+  {
+    "text": "perdendo",
+    "start": 28.2,
+    "end": 28.74
+  },
+  {
+    "text": "o",
+    "start": 28.74,
+    "end": 28.94
+  },
+  {
+    "text": "tempo.",
+    "start": 28.94,
+    "end": 29.18
+  },
+  {
+    "text": "Mas",
+    "start": 29.58,
+    "end": 29.96
+  },
+  {
+    "text": "na",
+    "start": 29.96,
+    "end": 30.18
+  },
+  {
+    "text": "psicologia",
+    "start": 30.18,
+    "end": 30.86
+  },
+  {
+    "text": "da",
+    "start": 30.86,
+    "end": 31.06
+  },
+  {
+    "text": "comunicação,",
+    "start": 31.06,
+    "end": 31.74
+  },
+  {
+    "text": "o",
+    "start": 32.26,
+    "end": 32.36
+  },
+  {
+    "text": "pesquisador",
+    "start": 32.36,
+    "end": 32.94
+  },
+  {
+    "text": "James",
+    "start": 32.94,
+    "end": 33.36
+  },
+  {
+    "text": "Honeycutt",
+    "start": 33.36,
+    "end": 34.36
+  },
+  {
+    "text": "estudou",
+    "start": 34.36,
+    "end": 34.8
+  },
+  {
+    "text": "esse",
+    "start": 34.8,
+    "end": 35.04
+  },
+  {
+    "text": "hábito",
+    "start": 35.04,
+    "end": 35.42
+  },
+  {
+    "text": "a",
+    "start": 35.42,
+    "end": 35.58
+  },
+  {
+    "text": "fundo",
+    "start": 35.58,
+    "end": 35.96
+  },
+  {
+    "text": "e",
+    "start": 35.96,
+    "end": 36.46
+  },
+  {
+    "text": "deu",
+    "start": 36.46,
+    "end": 36.68
+  },
+  {
+    "text": "a",
+    "start": 36.68,
+    "end": 36.8
+  },
+  {
+    "text": "ele",
+    "start": 36.8,
+    "end": 36.98
+  },
+  {
+    "text": "um",
+    "start": 36.98,
+    "end": 37.12
+  },
+  {
+    "text": "nome:",
+    "start": 37.12,
+    "end": 37.46
+  },
+  {
+    "text": "interações",
+    "start": 37.96,
+    "end": 38.74
+  },
+  {
+    "text": "imaginadas.",
+    "start": 38.74,
+    "end": 39.76
+  },
+  {
+    "text": "Segundo",
+    "start": 40.48,
+    "end": 40.94
+  },
+  {
+    "text": "essas",
+    "start": 40.94,
+    "end": 41.18
+  },
+  {
+    "text": "pesquisas,",
+    "start": 41.18,
+    "end": 41.86
+  },
+  {
+    "text": "esses",
+    "start": 42.28,
+    "end": 42.52
+  },
+  {
+    "text": "diálogos",
+    "start": 42.52,
+    "end": 43.12
+  },
+  {
+    "text": "internos",
+    "start": 43.12,
+    "end": 43.8
+  },
+  {
+    "text": "costumam",
+    "start": 43.8,
+    "end": 44.44
+  },
+  {
+    "text": "funcionar",
+    "start": 44.44,
+    "end": 45.12
+  },
+  {
+    "text": "como",
+    "start": 45.12,
+    "end": 45.34
+  },
+  {
+    "text": "uma",
+    "start": 45.34,
+    "end": 45.56
+  },
+  {
+    "text": "pequena",
+    "start": 45.56,
+    "end": 46.06
+  },
+  {
+    "text": "sala",
+    "start": 46.06,
+    "end": 46.48
+  },
+  {
+    "text": "de",
+    "start": 46.48,
+    "end": 46.7
+  },
+  {
+    "text": "ensaio",
+    "start": 46.7,
+    "end": 47.18
+  },
+  {
+    "text": "da",
+    "start": 47.18,
+    "end": 47.34
+  },
+  {
+    "text": "mente.",
+    "start": 47.34,
+    "end": 47.76
+  },
+  {
+    "text": "E",
+    "start": 48.2,
+    "end": 48.4
+  },
+  {
+    "text": "estudos",
+    "start": 48.4,
+    "end": 48.94
+  },
+  {
+    "text": "sobre",
+    "start": 48.94,
+    "end": 49.2
+  },
+  {
+    "text": "simulação",
+    "start": 49.2,
+    "end": 49.88
+  },
+  {
+    "text": "mental,",
+    "start": 49.88,
+    "end": 50.26
+  },
+  {
+    "text": "como",
+    "start": 50.58,
+    "end": 50.9
+  },
+  {
+    "text": "os",
+    "start": 50.9,
+    "end": 51.08
+  },
+  {
+    "text": "de",
+    "start": 51.08,
+    "end": 51.22
+  },
+  {
+    "text": "Daniel",
+    "start": 51.22,
+    "end": 51.56
+  },
+  {
+    "text": "Schacter",
+    "start": 51.56,
+    "end": 52.2
+  },
+  {
+    "text": "e",
+    "start": 52.2,
+    "end": 52.42
+  },
+  {
+    "text": "Donna",
+    "start": 52.42,
+    "end": 52.72
+  },
+  {
+    "text": "Rose",
+    "start": 52.72,
+    "end": 53.06
+  },
+  {
+    "text": "Addis,",
+    "start": 53.06,
+    "end": 53.6
+  },
+  {
+    "text": "mostram",
+    "start": 53.6,
+    "end": 54.44
+  },
+  {
+    "text": "que",
+    "start": 54.44,
+    "end": 54.62
+  },
+  {
+    "text": "o",
+    "start": 54.62,
+    "end": 54.74
+  },
+  {
+    "text": "nosso",
+    "start": 54.74,
+    "end": 54.92
+  },
+  {
+    "text": "cérebro",
+    "start": 54.92,
+    "end": 55.6
+  },
+  {
+    "text": "usa",
+    "start": 55.6,
+    "end": 56.04
+  },
+  {
+    "text": "memórias",
+    "start": 56.04,
+    "end": 56.62
+  },
+  {
+    "text": "do",
+    "start": 56.62,
+    "end": 56.76
+  },
+  {
+    "text": "passado",
+    "start": 56.76,
+    "end": 57.2
+  },
+  {
+    "text": "para",
+    "start": 57.2,
+    "end": 57.76
+  },
+  {
+    "text": "testar",
+    "start": 57.76,
+    "end": 58.28
+  },
+  {
+    "text": "cenários",
+    "start": 58.28,
+    "end": 58.76
+  },
+  {
+    "text": "futuros",
+    "start": 58.76,
+    "end": 59.36
+  },
+  {
+    "text": "antes",
+    "start": 59.36,
+    "end": 59.94
+  },
+  {
+    "text": "que",
+    "start": 59.94,
+    "end": 60.22
+  },
+  {
+    "text": "eles",
+    "start": 60.22,
+    "end": 60.42
+  },
+  {
+    "text": "aconteçam.",
+    "start": 60.42,
+    "end": 61.18
+  },
+  {
+    "text": "Na",
+    "start": 61.64,
+    "end": 61.82
+  },
+  {
+    "text": "prática,",
+    "start": 61.82,
+    "end": 62.36
+  },
+  {
+    "text": "esse",
+    "start": 62.92,
+    "end": 62.94
+  },
+  {
+    "text": "ensaio",
+    "start": 62.94,
+    "end": 63.44
+  },
+  {
+    "text": "pode",
+    "start": 63.44,
+    "end": 63.7
+  },
+  {
+    "text": "ajudar",
+    "start": 63.7,
+    "end": 64.14
+  },
+  {
+    "text": "a",
+    "start": 64.14,
+    "end": 64.32
+  },
+  {
+    "text": "organizar",
+    "start": 64.32,
+    "end": 64.92
+  },
+  {
+    "text": "emoções",
+    "start": 64.92,
+    "end": 65.32
+  },
+  {
+    "text": "confusas,",
+    "start": 65.32,
+    "end": 66.16
+  },
+  {
+    "text": "aliviar",
+    "start": 66.56,
+    "end": 67.0
+  },
+  {
+    "text": "tensões",
+    "start": 67.0,
+    "end": 67.52
+  },
+  {
+    "text": "guardadas",
+    "start": 67.52,
+    "end": 68.16
+  },
+  {
+    "text": "e",
+    "start": 68.16,
+    "end": 68.68
+  },
+  {
+    "text": "nos",
+    "start": 68.68,
+    "end": 68.78
+  },
+  {
+    "text": "preparar",
+    "start": 68.78,
+    "end": 69.34
+  },
+  {
+    "text": "melhor",
+    "start": 69.34,
+    "end": 69.74
+  },
+  {
+    "text": "para",
+    "start": 69.74,
+    "end": 70.08
+  },
+  {
+    "text": "conversas",
+    "start": 70.08,
+    "end": 70.68
+  },
+  {
+    "text": "difíceis...",
+    "start": 70.68,
+    "end": 71.54
+  },
+  {
+    "text": "mesmo",
+    "start": 71.88,
+    "end": 72.38
+  },
+  {
+    "text": "quando",
+    "start": 72.38,
+    "end": 72.7
+  },
+  {
+    "text": "elas",
+    "start": 72.7,
+    "end": 73.02
+  },
+  {
+    "text": "nunca",
+    "start": 73.02,
+    "end": 73.46
+  },
+  {
+    "text": "saem",
+    "start": 73.46,
+    "end": 74.0
+  },
+  {
+    "text": "da",
+    "start": 74.0,
+    "end": 74.12
+  },
+  {
+    "text": "imaginação.",
+    "start": 74.12,
+    "end": 74.74
+  },
+  {
+    "text": "Você",
+    "start": 75.34,
+    "end": 75.6
+  },
+  {
+    "text": "já",
+    "start": 75.6,
+    "end": 75.8
+  },
+  {
+    "text": "percebeu",
+    "start": 75.8,
+    "end": 76.34
+  },
+  {
+    "text": "isso",
+    "start": 76.34,
+    "end": 76.56
+  },
+  {
+    "text": "em",
+    "start": 76.56,
+    "end": 76.74
+  },
+  {
+    "text": "si",
+    "start": 76.74,
+    "end": 76.86
+  },
+  {
+    "text": "mesmo?",
+    "start": 76.86,
+    "end": 77.2
+  },
+  {
+    "text": "Agora",
+    "start": 77.74,
+    "end": 78.18
+  },
+  {
+    "text": "você",
+    "start": 78.18,
+    "end": 78.52
+  },
+  {
+    "text": "sabe",
+    "start": 78.52,
+    "end": 78.88
+  },
+  {
+    "text": "um",
+    "start": 78.88,
+    "end": 79.04
+  },
+  {
+    "text": "pouco",
+    "start": 79.04,
+    "end": 79.36
+  },
+  {
+    "text": "mais",
+    "start": 79.36,
+    "end": 79.76
+  },
+  {
+    "text": "sobre",
+    "start": 79.76,
+    "end": 80.08
+  },
+  {
+    "text": "como",
+    "start": 80.08,
+    "end": 80.48
+  },
+  {
+    "text": "sua",
+    "start": 80.48,
+    "end": 80.72
+  },
+  {
+    "text": "mente",
+    "start": 80.72,
+    "end": 81.04
+  },
+  {
+    "text": "funciona.",
+    "start": 81.04,
+    "end": 81.52
+  }
+]
