@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entre Pensamentos — Take Teste 5s (Editorial 2.5D · Voz Masculina + Legendas)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #121B26; display: grid; place-items: center; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920;
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+// Paleta oficial Entre Pensamentos
+const PAL = {
+  areia: "#E9DFD0",
+  azul: "#26384B",
+  azulEscuro: "#172432",
+  azulNoite: "#111B26",
+  terracota: "#C77C61",
+  terracotaLuz: "#E0977C",
+  salvia: "#A7B8A2",
+  offwhite: "#F7F4EF"
+};
+
+// Timestamps exatos do edge-tts (pt-BR-AntonioNeural)
+const WORDS = [
+  { text: "Você", start: 0.097, end: 0.404 },
+  { text: "já", start: 0.416, end: 0.545 },
+  { text: "se", start: 0.557, end: 0.663 },
+  { text: "pegou...", start: 0.675, end: 1.150 },
+  { text: "ensaiando", start: 1.265, end: 1.795 },
+  { text: "uma", start: 1.807, end: 1.901 },
+  { text: "conversa", start: 1.913, end: 2.420 },
+  { text: "inteira", start: 2.432, end: 2.798 },
+  { text: "na", start: 2.809, end: 2.904 },
+  { text: "cabeça,", start: 2.916, end: 3.450 },
+  { text: "que", start: 3.623, end: 3.765 },
+  { text: "talvez", start: 3.776, end: 4.189 },
+  { text: "nunca", start: 4.201, end: 4.472 },
+  { text: "aconteça?", start: 4.484, end: 5.200 }
+];
+
+// Agrupamento editorial de legendas (3-4 palavras por bloco)
+const CAPTION_GROUPS = [
+  [0, 1, 2, 3],      // "Você já se pegou..."
+  [4, 5, 6],         // "ensaiando uma conversa"
+  [7, 8, 9],         // "inteira na cabeça,"
+  [10, 11, 12, 13]   // "que talvez nunca aconteça?"
+];
+
+// Partículas determinísticas de poeira luminosa
+const DUST = Array.from({ length: 42 }, (_, i) => {
+  const s = (n) => {
+    const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  return {
+    x: s(1) * W,
+    y: 120 + s(2) * 1450,
+    r: 1.8 + s(3) * 4.2,
+    speedY: 12 + s(4) * 24,
+    drift: 16 + s(5) * 28,
+    phase: s(6) * Math.PI * 2,
+    alpha: 0.14 + s(7) * 0.34
+  };
+});
+
+// Textura sutil de papel / granulado pré-gerada
+const grainCanvas = document.createElement("canvas");
+grainCanvas.width = 270;
+grainCanvas.height = 480;
+const gctx = grainCanvas.getContext("2d");
+const imgData = gctx.createImageData(270, 480);
+for (let i = 0; i < imgData.data.length; i += 4) {
+  const v = ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 255;
+  imgData.data[i] = imgData.data[i + 1] = imgData.data[i + 2] = v > 128 ? 245 : 25;
+  imgData.data[i + 3] = 9;
+}
+gctx.putImageData(imgData, 0, 0);
+
+function easeOutCubic(x) { const c = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - c, 3); }
+function easeInOutSine(x) { const c = Math.max(0, Math.min(1, x)); return -(Math.cos(Math.PI * c) - 1) / 2; }
+function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+
+// Perfil humano editorial orgânico (estilo The School of Life / ilustração vetorial moderna)
+function drawEditorialCharacter(t, camX, camY) {
+  const breath = Math.sin(t * 2.1) * 4.5;
+  const headNod = Math.sin(t * 1.45) * 0.025;
+
+  ctx.save();
+  ctx.translate(540 + camX * 1.15, 1185 + camY * 1.15);
+
+  // Sombra suave paper cutout atrás do personagem
+  ctx.save();
+  ctx.filter = "blur(26px)";
+  ctx.fillStyle = "rgba(10, 16, 24, 0.48)";
+  ctx.beginPath();
+  ctx.ellipse(26, 95, 220, 260, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Poltrona / encosto minimalista em Verde Sálvia (#A7B8A2) com sombra de papel
+  ctx.save();
+  ctx.shadowColor = "rgba(12, 18, 28, 0.35)";
+  ctx.shadowBlur = 32;
+  ctx.shadowOffsetY = 16;
+  ctx.fillStyle = "#879B82";
+  ctx.beginPath();
+  ctx.roundRect(-275, -18 + breath * 0.2, 550, 460, 120);
+  ctx.fill();
+  ctx.fillStyle = PAL.salvia;
+  ctx.beginPath();
+  ctx.roundRect(-260, -28 + breath * 0.2, 520, 440, 115);
+  ctx.fill();
+  ctx.restore();
+
+  // Ombros e suéter Terracota (#C77C61) com dobra orgânica e iluminação lateral
+  ctx.save();
+  ctx.translate(0, breath * 0.5);
+  const sweaterGrad = ctx.createLinearGradient(-220, -40, 220, 280);
+  sweaterGrad.addColorStop(0, PAL.terracotaLuz);
+  sweaterGrad.addColorStop(0.55, PAL.terracota);
+  sweaterGrad.addColorStop(1, "#9B5842");
+
+  ctx.shadowColor = "rgba(12, 18, 28, 0.32)";
+  ctx.shadowBlur = 24;
+  ctx.shadowOffsetY = 10;
+  ctx.fillStyle = sweaterGrad;
+  ctx.beginPath();
+  ctx.moveTo(-210, 310);
+  ctx.bezierCurveTo(-215, 120, -185, 22, -78, -8);
+  ctx.lineTo(78, -8);
+  ctx.bezierCurveTo(185, 22, 215, 120, 210, 310);
+  ctx.closePath();
+  ctx.fill();
+
+  // Dobra editorial sutil do suéter
+  ctx.shadowColor = "transparent";
+  ctx.strokeStyle = "rgba(247, 244, 239, 0.22)";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(-64, -2);
+  ctx.quadraticCurveTo(0, 36, 64, -2);
+  ctx.stroke();
+
+  // Pescoço elegante (Areia quente)
+  ctx.fillStyle = "#DECBB6";
+  ctx.beginPath();
+  ctx.roundRect(-34, -84, 68, 92, 28);
+  ctx.fill();
+  // Sombra debaixo do queixo
+  ctx.fillStyle = "rgba(38, 56, 75, 0.18)";
+  ctx.beginPath();
+  ctx.ellipse(0, -42, 34, 20, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Cabeça editorial inclinada (perfil 3/4 suave, elegante e expressivo)
+  ctx.save();
+  ctx.translate(0, -152);
+  ctx.rotate(-0.04 + headNod);
+
+  // Cabelo de fundo (Azul Profundo #26384B)
+  ctx.fillStyle = "#1D2C3D";
+  ctx.beginPath();
+  ctx.ellipse(-18, -20, 108, 118, -0.15, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Rosto orgânico em Areia (#E9DFD0) com luz suave da janela à esquerda
+  const faceGrad = ctx.createLinearGradient(-95, -90, 95, 90);
+  faceGrad.addColorStop(0, PAL.offwhite);
+  faceGrad.addColorStop(0.65, PAL.areia);
+  faceGrad.addColorStop(1, "#D6C5B1");
+  ctx.fillStyle = faceGrad;
+  ctx.beginPath();
+  ctx.moveTo(-78, -42);
+  ctx.bezierCurveTo(-82, -108, 68, -112, 82, -28);
+  ctx.bezierCurveTo(92, 32, 62, 92, 4, 98);
+  ctx.bezierCurveTo(-56, 102, -82, 48, -78, -42);
+  ctx.closePath();
+  ctx.fill();
+
+  // Cabelo editorial frontal (onda suave moderna)
+  ctx.fillStyle = PAL.azul;
+  ctx.beginPath();
+  ctx.moveTo(-88, -12);
+  ctx.bezierCurveTo(-102, -98, -28, -142, 58, -118);
+  ctx.bezierCurveTo(96, -106, 108, -62, 88, -32);
+  ctx.bezierCurveTo(56, -72, -10, -78, -56, -42);
+  ctx.bezierCurveTo(-74, -26, -74, 4, -84, 18);
+  ctx.closePath();
+  ctx.fill();
+
+  // Traços faciais minimalistas editoriais (2 linhas calmas — expressivo sem ser cartoon)
+  const blink = (t > 2.35 && t < 2.48) ? 0.12 : 1.0;
+  ctx.strokeStyle = PAL.azul;
+  ctx.lineCap = "round";
+
+  // Sobrancelhas pensativas sutis
+  ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.moveTo(-36, -24); ctx.quadraticCurveTo(-18, -32, -2, -25); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(22, -27); ctx.quadraticCurveTo(40, -34, 56, -24); ctx.stroke();
+
+  // Olhos calmos olhando ligeiramente para cima (pensando!)
+  ctx.fillStyle = PAL.azul;
+  ctx.beginPath(); ctx.ellipse(-18, -4, 6.5, 6.5 * blink, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(38, -4, 6.5, 6.5 * blink, 0, 0, Math.PI * 2); ctx.fill();
+
+  // Nariz sutil em 1 traço editorial
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = "rgba(38, 56, 75, 0.45)";
+  ctx.beginPath(); ctx.moveTo(12, -12); ctx.quadraticCurveTo(22, 16, 10, 26); ctx.stroke();
+
+  // Expressão serena / leve reflexão
+  ctx.strokeStyle = "rgba(38, 56, 75, 0.7)";
+  ctx.lineWidth = 3.8;
+  ctx.beginPath(); ctx.moveTo(-4, 52); ctx.quadraticCurveTo(12, 56, 28, 50); ctx.stroke();
+
+  ctx.restore(); // fim cabeça
+
+  // Mãos segurando caneca quente Off-white no peito
+  ctx.save();
+  ctx.translate(0, 155);
+  ctx.fillStyle = PAL.offwhite;
+  ctx.shadowColor = "rgba(12, 18, 28, 0.25)";
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 8;
+  ctx.beginPath();
+  ctx.roundRect(-52, -38, 104, 96, 22);
+  ctx.fill();
+  // Faixa Terracota na caneca
+  ctx.shadowColor = "transparent";
+  ctx.fillStyle = PAL.salvia;
+  ctx.fillRect(-52, 6, 104, 14);
+  // Mãos envoltas na caneca
+  ctx.fillStyle = PAL.areia;
+  ctx.beginPath(); ctx.roundRect(-72, -14, 34, 56, 16); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(38, -14, 34, 56, 16); ctx.fill();
+
+  // Vapor delicado subindo da caneca
+  ctx.strokeStyle = "rgba(247, 244, 239, 0.34)";
+  ctx.lineWidth = 4;
+  ctx.lineCap = "round";
+  for (let s = 0; s < 2; s++) {
+    const ox = -14 + s * 28;
+    ctx.beginPath();
+    for (let y = 0; y <= 68; y += 6) {
+      const px = ox + Math.sin(t * 2.8 + y * 0.08 + s * 2) * 8;
+      const py = -48 - y;
+      if (y === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  ctx.restore(); // fim torso
+  ctx.restore();
+}
+
+// Palco mental acima da mente ("ensaiando uma conversa inteira na cabeça, que talvez nunca aconteça?")
+function drawMentalStage(t, camX, camY) {
+  // Entra suave em 1.05s ("ensaiando...") e começa a se dissolver suavemente em 4.2s ("nunca aconteça?")
+  const fadeIn = easeOutCubic((t - 0.95) / 0.85);
+  const fadeOut = 1 - easeInOutSine((t - 4.35) / 0.85) * 0.45;
+  const alpha = fadeIn * fadeOut;
+  if (alpha <= 0.01) return;
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(540 + camX * 1.4, 535 + camY * 1.4);
+
+  // Halo circular mental em camadas de papel translúcido
+  const pulse = 1 + Math.sin(t * 2.4) * 0.025;
+  ctx.save();
+  ctx.scale(pulse, pulse);
+
+  const glow = ctx.createRadialGradient(0, 0, 20, 0, 0, 320);
+  glow.addColorStop(0, "rgba(233, 223, 208, 0.20)");
+  glow.addColorStop(0.65, "rgba(167, 184, 162, 0.08)");
+  glow.addColorStop(1, "rgba(38, 56, 75, 0)");
+  ctx.fillStyle = glow;
+  ctx.beginPath();
+  ctx.arc(0, 0, 320, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Anéis finos geométricos girando lentamente
+  ctx.strokeStyle = "rgba(233, 223, 208, 0.25)";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([12, 12]);
+  ctx.save();
+  ctx.rotate(t * 0.22);
+  ctx.beginPath(); ctx.arc(0, 0, 250, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
+  ctx.strokeStyle = "rgba(199, 124, 97, 0.35)";
+  ctx.setLineDash([6, 16]);
+  ctx.save();
+  ctx.rotate(-t * 0.16);
+  ctx.beginPath(); ctx.arc(0, 0, 205, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+  ctx.setLineDash([]);
+  ctx.restore();
+
+  // Dois perfis editoriais frente a frente (diálogo interno)
+  function drawMiniProfile(dir, col, activeAmt) {
+    ctx.save();
+    ctx.translate(dir * 138, 22 + Math.sin(t * 2.2 + dir) * 5);
+    ctx.scale(dir * (0.95 + activeAmt * 0.06), 0.95 + activeAmt * 0.06);
+    ctx.fillStyle = col;
+    ctx.shadowColor = "rgba(0,0,0,0.28)";
+    ctx.shadowBlur = 18;
+    // Cabeça + ombro estilizados em silhueta editorial limpa
+    ctx.beginPath();
+    ctx.arc(0, -34, 34, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-48, 54);
+    ctx.bezierCurveTo(-46, 10, 46, 10, 48, 54);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  const talkWave = Math.sin(t * 3.6);
+  drawMiniProfile(-1, PAL.terracota, Math.max(0, talkWave));
+  drawMiniProfile(1, PAL.salvia, Math.max(0, -talkWave));
+
+  // Ondas / bolhas de diálogo viajando entre os dois perfis
+  for (let i = 0; i < 4; i++) {
+    const dir = i % 2 === 0 ? 1 : -1;
+    const prog = ((t * 0.65 + i * 0.25) % 1);
+    const px = dir === 1 ? -72 + prog * 144 : 72 - prog * 144;
+    const py = -12 - Math.sin(prog * Math.PI) * 58 + (i % 2 === 0 ? -12 : 14);
+    const r = (6 + (i % 2) * 3) * Math.sin(prog * Math.PI);
+    ctx.fillStyle = dir === 1 ? PAL.terracotaLuz : PAL.areia;
+    ctx.beginPath();
+    ctx.arc(px, py, Math.max(0.5, r), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Fio sutil pontilhado conectando a mente do personagem ao palco mental
+  ctx.strokeStyle = "rgba(233, 223, 208, 0.30)";
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([5, 10]);
+  ctx.beginPath();
+  ctx.moveTo(0, 255);
+  ctx.lineTo(0, 410);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.restore();
+}
+
+// Legendas dinâmicas palavra por palavra (OBRIGATÓRIAS — safe zone YouTube Shorts)
+function drawCaptions(t) {
+  let activeGroup = null;
+  let activeWordIdx = -1;
+
+  for (const grp of CAPTION_GROUPS) {
+    const gStart = WORDS[grp[0]].start - 0.04;
+    const gEnd = WORDS[grp[grp.length - 1]].end + 0.16;
+    if (t >= gStart && t <= gEnd) {
+      activeGroup = grp;
+      for (const wi of grp) {
+        if (t >= WORDS[wi].start - 0.03 && t <= WORDS[wi].end + 0.08) {
+          activeWordIdx = wi;
+        }
+      }
+      if (activeWordIdx === -1) activeWordIdx = grp[grp.length - 1];
+      break;
+    }
+  }
+  if (!activeGroup) return;
+
+  const y = 1525;
+  ctx.save();
+  ctx.font = "800 58px Montserrat, Inter, system-ui, sans-serif";
+  ctx.textBaseline = "middle";
+
+  // Quebra automática em até 2 linhas se passar de 840px
+  const gap = 18;
+  const lines = [];
+  let curLine = [];
+  let curW = 0;
+
+  for (const wi of activeGroup) {
+    const wObj = WORDS[wi];
+    const mw = ctx.measureText(wObj.text).width;
+    if (curLine.length > 0 && curW + gap + mw > 840) {
+      lines.push({ items: curLine, width: curW });
+      curLine = [{ wi, text: wObj.text, w: mw }];
+      curW = mw;
+    } else {
+      curLine.push({ wi, text: wObj.text, w: mw });
+      curW += (curLine.length > 1 ? gap : 0) + mw;
+    }
+  }
+  if (curLine.length) lines.push({ items: curLine, width: curW });
+
+  // Caixa translúcida super elegante atrás das legendas (contraste > 10:1)
+  const boxW = Math.max(...lines.map(l => l.width)) + 74;
+  const boxH = lines.length * 76 + 34;
+  ctx.fillStyle = "rgba(17, 27, 38, 0.76)";
+  ctx.strokeStyle = "rgba(233, 223, 208, 0.16)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(W / 2 - boxW / 2, y - boxH / 2, boxW, boxH, 26);
+  ctx.fill();
+  ctx.stroke();
+
+  lines.forEach((line, li) => {
+    const ly = y - ((lines.length - 1) * 76) / 2 + li * 76;
+    let x = W / 2 - line.width / 2;
+
+    line.items.forEach(item => {
+      const isAct = item.wi === activeWordIdx;
+      const wData = WORDS[item.wi];
+      const prog = isAct ? clamp01((t - wData.start) / 0.12) : 0;
+      const pop = isAct ? 1 + 0.08 * Math.sin(prog * Math.PI) : 1;
+
+      ctx.save();
+      ctx.translate(x + item.w / 2, ly);
+      ctx.scale(pop, pop);
+
+      if (isAct) {
+        // Destaque sutil em Terracota por trás da palavra falada
+        ctx.fillStyle = PAL.terracota;
+        ctx.beginPath();
+        ctx.roundRect(-item.w / 2 - 12, -33, item.w + 24, 66, 14);
+        ctx.fill();
+        ctx.fillStyle = PAL.offwhite;
+      } else {
+        ctx.fillStyle = t >= wData.end ? PAL.areia : "rgba(247, 244, 239, 0.72)";
+      }
+
+      ctx.textAlign = "center";
+      ctx.fillText(item.text, 0, 2);
+      ctx.restore();
+
+      x += item.w + gap;
+    });
+  });
+
+  ctx.restore();
+}
+
+window.renderFrame = function(t) {
+  const p = clamp01(t / 5.3);
+  const zoom = 1.0 + p * 0.045;
+  const camX = Math.sin(t * 0.55) * 14;
+  const camY = -p * 12;
+
+  ctx.save();
+  ctx.translate(W / 2, H / 2);
+  ctx.scale(zoom, zoom);
+  ctx.translate(-W / 2, -H / 2);
+
+  // 1. Fundo noturno editorial em Azul Profundo (#26384B -> #111B26)
+  const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+  bgGrad.addColorStop(0, "#26384B");
+  bgGrad.addColorStop(0.55, "#1A2939");
+  bgGrad.addColorStop(1, "#111B26");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(-60, -60, W + 120, H + 120);
+
+  // 2. Janela arquitetônica em arco à esquerda (plano de fundo com paralaxe 0.5x)
+  ctx.save();
+  ctx.translate(camX * 0.45, camY * 0.45);
+  ctx.fillStyle = "rgba(233, 223, 208, 0.07)";
+  ctx.beginPath();
+  ctx.roundRect(70, 175, 290, 560, [145, 145, 18, 18]);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(233, 223, 208, 0.22)";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // Lua crescente minimalista na janela
+  ctx.fillStyle = PAL.areia;
+  ctx.beginPath(); ctx.arc(215, 315, 36, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#223447";
+  ctx.beginPath(); ctx.arc(232, 305, 32, 0, Math.PI * 2); ctx.fill();
+
+  // Feixe diagonal de luar volumétrico atravessando o quarto
+  const beam = ctx.createLinearGradient(120, 260, 820, 1400);
+  beam.addColorStop(0, "rgba(233, 223, 208, 0.16)");
+  beam.addColorStop(0.5, "rgba(233, 223, 208, 0.06)");
+  beam.addColorStop(1, "rgba(233, 223, 208, 0)");
+  ctx.fillStyle = beam;
+  ctx.beginPath();
+  ctx.moveTo(75, 300);
+  ctx.lineTo(355, 210);
+  ctx.lineTo(1060, 1460);
+  ctx.lineTo(280, 1620);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  // 3. Partículas de poeira luminosa flutuando
+  DUST.forEach(d => {
+    const py = ((d.y - t * d.speedY) % 1500 + 1500) % 1500 + 120;
+    const px = d.x + Math.sin(t * 1.2 + d.phase) * d.drift;
+    ctx.fillStyle = `rgba(233, 223, 208, ${d.alpha})`;
+    ctx.beginPath();
+    ctx.arc(px, py, d.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // 4. Palco Mental (diálogo imaginado acima da cabeça)
+  drawMentalStage(t, camX, camY);
+
+  // 5. Personagem Editorial Orgânico com caneca quente
+  drawEditorialCharacter(t, camX, camY);
+
+  // 6. Vinheta cinematográfica suave + textura sutil de papel artesanal
+  const vig = ctx.createRadialGradient(W / 2, H / 2, 420, W / 2, H / 2, 1200);
+  vig.addColorStop(0, "rgba(0,0,0,0)");
+  vig.addColorStop(1, "rgba(8, 12, 18, 0.45)");
+  ctx.fillStyle = vig;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.restore();
+
+  // Textura de película/papel fixa sobre a imagem
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(grainCanvas, 0, 0, W, H);
+  ctx.restore();
+
+  // 7. Legendas dinâmicas palavra por palavra (fora do zoom da câmera)
+  drawCaptions(t);
+};
+
+window.renderFrame(0);
+</script>
+</body>
+</html>

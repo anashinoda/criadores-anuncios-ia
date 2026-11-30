@@ -2,7 +2,8 @@
   "canal": "Entre Pensamentos",
   "nicho": "Psicologia e comportamento humano cotidiano",
   "formato": "YouTube Shorts 9:16 (1080x1920)",
-  "duracao_alvo_s": "45-55",
+  "duracao_alvo_s": "65-75",
+  "duracao_minima_s": 65,
   "tagline": "Entenda o que acontece dentro da sua mente.",
   "frase_identidade": "Você já percebeu isso em si mesmo?",
   "encerramento_recorrente": "Agora você sabe um pouco mais sobre como sua mente funciona.",
@@ -14,18 +15,17 @@
     "off_white": "#F7F4EF"
   },
   "estilo_visual": {
-    "motor": "Three.js 3D Minimalista",
-    "personagens": "Humanos simplificados, formas arredondadas, acabamento fosco, sem detalhes faciais complexos, expressividade via linguagem corporal",
-    "texto_nas_imagens": false,
-    "legendas_separadas_srt": true,
-    "cenarios": ["quarto", "cozinha", "sala", "escritorio", "rua", "ambiente_social"]
+    "status": "teste_5s_aprovacao",
+    "estilo_proposto": "Editorial Psicologia 2.5D (Ilustração Orgânica + Paper Cutout + Luz Volumétrica — estilo The School of Life / TED-Ed moderno)",
+    "legendas_obrigatorias": true,
+    "legendas_estilo": "Palavra por palavra dinâmica em blocos de 2-4 palavras, destaque na palavra ativa em Terracota #C77C61 / Off-white #F7F4EF na safe zone inferior"
   },
   "narracao": {
-    "genero": "feminina",
-    "voz_edge_tts": "pt-BR-FranciscaNeural",
-    "velocidade": "+4%",
-    "tom": "+0Hz",
-    "estilo": "Natural, envolvente, calma e curiosa — sem tom artificial ou dramático"
+    "genero": "masculina",
+    "voz_edge_tts": "pt-BR-AntonioNeural",
+    "velocidade": "+6%",
+    "tom": "+1Hz",
+    "estilo": "Masculina com entonação viva, pausas expressivas, curiosa e próxima — nunca monótona ou robótica"
   },
   "linhas_editoriais": [
     "Você já fez isso?",
@@ -34,10 +34,10 @@
     "Pequenos hábitos"
   ],
   "diretrizes_editoriais": [
-    "Usar apenas conceitos psicológicos e pesquisas científicas confiáveis e verificadas",
-    "Nunca inventar estudos, estatísticas, diagnósticos ou explicações",
-    "Evitar generalizações absolutas ('todo mundo faz')",
-    "Nunca patologizar comportamentos cotidianos",
-    "Sem texto dentro dos frames 3D (legendas sempre separadas para edição)"
+    "Todos os vídeos devem ter legendas sincronizadas embutidas",
+    "Duração mínima obrigatória de 1:05 (65 a 75 segundos)",
+    "Voz masculina com entonação natural e pausas expressivas",
+    "Usar apenas conceitos psicológicos e pesquisas científicas confiáveis",
+    "Nunca inventar estudos, estatísticas, diagnósticos ou patologizar hábitos comuns"
   ]
 }
